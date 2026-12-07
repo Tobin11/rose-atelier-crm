@@ -1,0 +1,1361 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ROSE ATELIER · 医美顾客档案室</title>
+<style>
+:root{
+  --paper:#fbf8f9; --ink:#241a20; --ink2:#4a3b42; --muted:#9a8a90;
+  --line:#ecdfE4; --gold:#c2a36b; --gold-line:#e6d6b8;
+  --rose:#c77c96; --rose-deep:#a4506f; --rose-soft:#f2dfe7; --rose-pale:#fbf3f6;
+  --white:#fff; --danger:#b0313f; --ok:#4e7a62;
+  --shadow-sm:0 1px 2px rgba(36,26,32,.04),0 8px 22px rgba(36,26,32,.035);
+  --shadow-md:0 2px 4px rgba(36,26,32,.05),0 16px 38px rgba(36,26,32,.07);
+  --radius:6px;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(1100px 560px at 50% -12%,#fff 0%,rgba(255,255,255,0) 62%),linear-gradient(180deg,#fdfafb 0%,var(--paper) 44%,#f7f3f6 100%);background-attachment:fixed;color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit;font-size:14px}
+button{cursor:pointer}
+a{color:var(--rose-deep);text-decoration:none}
+.topbar{background:linear-gradient(120deg,#251b21 0%,#33242c 52%,#543846 100%);color:#f7edf1;padding:22px 20px 20px;position:relative;box-shadow:0 10px 32px rgba(36,26,32,.16)}
+.topbar::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:1px;background:linear-gradient(90deg,var(--gold),rgba(194,163,107,.05))}
+.brand-en{font-family:var(--serif);font-size:18px;letter-spacing:.3em;color:#e9cfda;display:inline-block}
+.brand-cn{font-size:11px;letter-spacing:.28em;color:var(--gold);display:inline-block;margin-left:12px}
+.topbar-sub{margin-top:8px;font-size:11.5px;color:#b9a5ad;letter-spacing:.1em}
+.topbar-date{position:absolute;right:20px;bottom:20px;font-size:11px;color:#9e8b93;letter-spacing:.12em}
+.topbar-date .ver{display:inline-block;margin-right:10px;padding:3px 8px;border-radius:10px;background:var(--rose-deep);color:#fff;font-size:10px;letter-spacing:.06em}
+.back-bar{display:none;align-items:center;gap:10px;margin:0 0 18px;padding:8px 10px;border:1px solid var(--gold-line);border-radius:6px;background:linear-gradient(90deg,var(--rose-pale),#fff);box-shadow:var(--shadow-sm)}
+.back-bar.on{display:flex}
+.back-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--rose-deep);border-radius:5px;background:var(--rose-deep);color:#fff;font-size:12px;letter-spacing:.06em;cursor:pointer;transition:opacity .18s}
+.back-btn:hover{opacity:.88}
+.back-btn .arr{font-size:15px;line-height:1}
+.back-hint{font-size:11px;color:var(--muted)}
+.back-top{position:fixed;right:20px;bottom:148px;z-index:29;padding:9px 13px;border:1px solid var(--rose-deep);border-radius:20px;background:#fff;color:var(--rose-deep);font-size:12px;box-shadow:0 6px 18px rgba(36,26,32,.14);display:none;cursor:pointer}
+.back-top.on{display:block}
+@media(max-width:520px){.back-hint{display:none}.back-top{bottom:142px}}
+.layout{max-width:900px;margin:0 auto;display:flex;align-items:flex-start}
+.main{flex:1;min-width:0;padding:28px 20px 110px}
+.page{display:none;animation:fade .3s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-head{position:relative;padding-left:17px;margin-bottom:28px}
+.page-head::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:2px;background:linear-gradient(180deg,var(--gold),rgba(194,163,107,.12))}
+.page-kicker{font-size:10px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+.page-title{font-family:var(--serif);font-size:28px;letter-spacing:.12em;margin:5px 0 0;font-weight:500}
+.page-desc{font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.02em}
+.section-title{font-family:var(--serif);font-size:15px;letter-spacing:.14em;margin:34px 0 14px;display:flex;align-items:center;gap:10px;font-weight:500}
+.section-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-line),rgba(230,214,184,.12))}
+.section-title .count{font-family:var(--sans);font-size:11px;color:var(--muted);letter-spacing:0}
+.card{background:linear-gradient(180deg,#fff 0%,#fffcfd 100%);border:1px solid rgba(236,223,228,.9);border-radius:var(--radius);padding:18px;margin-bottom:12px;position:relative;box-shadow:var(--shadow-sm);transition:box-shadow .2s ease,transform .2s ease}
+.card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.card.hot{border-left:3px solid #c25061}
+.card.soon{border-left:3px solid var(--gold)}
+.card.good{border-left:3px solid var(--rose)}
+.card-top{display:flex;align-items:flex-start;gap:12px}
+.avatar{width:40px;height:40px;flex:0 0 auto;border-radius:50%;background:linear-gradient(145deg,#f8ebf1,#efd9e4);color:var(--rose-deep);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:17px;box-shadow:inset 0 0 0 1px rgba(164,80,111,.08)}
+.card-name{font-family:var(--serif);font-size:17px;letter-spacing:.05em}
+.card-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.card-body{margin:14px 0 0;padding-top:13px;border-top:1px solid rgba(236,223,228,.8);font-size:12.5px;color:var(--ink2)}
+.card-body p{margin:4px 0}
+.card-body .rose{color:var(--rose-deep)}
+.card-body .muted{color:var(--muted)}
+.card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.card-actions .btn{padding:6px 10px;font-size:12px}
+.right{margin-left:auto;text-align:right;white-space:nowrap}
+.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:3px;letter-spacing:.04em;border:1px solid rgba(236,223,228,.9);color:var(--ink2);background:linear-gradient(180deg,#fdf7fa,var(--rose-pale));margin:2px 4px 2px 0}
+.chip.rose{background:linear-gradient(180deg,#f8e9f0,var(--rose-soft));border-color:transparent;color:var(--rose-deep)}
+.chip.red{background:#fae8ea;border-color:transparent;color:var(--danger)}
+.chip.green{background:#e8f0eb;border-color:transparent;color:var(--ok)}
+.chip.gold{background:linear-gradient(180deg,#faf3e4,#f8f1e2);border-color:var(--gold-line);color:#8c6f33}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border-radius:4px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#fdfafb);color:var(--ink2);font-size:13px;letter-spacing:.04em;box-shadow:0 1px 2px rgba(36,26,32,.035);transition:.18s ease}
+.btn:hover{border-color:var(--gold);color:var(--rose-deep);transform:translateY(-1px);box-shadow:0 4px 12px rgba(36,26,32,.06)}
+.btn.primary{background:linear-gradient(180deg,#33252c,#241a20);border-color:#241a20;color:#f3e3ea}
+.btn.rose{background:linear-gradient(180deg,#b05c7a,#a4506f);border-color:#a4506f;color:#fff}
+.btn.gold{background:linear-gradient(180deg,#fff,#fdf9f1);border-color:var(--gold);color:#8c6f33}
+.btn.ghost{background:linear-gradient(180deg,#fff,#fdf7fa);border-color:var(--gold-line);box-shadow:0 1px 2px rgba(36,26,32,.03);color:var(--rose-deep);padding:7px 11px;font-size:12px}
+.btn.ghost:hover{background:var(--rose-pale);border-color:var(--rose);transform:translateY(-1px);box-shadow:0 3px 10px rgba(164,80,111,.1)}
+td .sm a{display:inline-block;background:var(--rose-pale);border:1px solid var(--line);border-radius:3px;padding:1px 7px;color:var(--rose-deep);text-decoration:none;font-size:11px}
+td .sm a:hover{background:var(--rose-soft);border-color:var(--rose)}
+.btn.danger{color:var(--danger);border-color:#eed5d8;background:linear-gradient(180deg,#fff,#fffafa)}
+.hero{background:linear-gradient(115deg,#3a2831,#5c3c4b 60%,#7b5266);border-radius:8px;padding:22px 20px;margin-bottom:18px;color:#f5e9ee;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-80px;width:220px;height:220px;border:1px solid rgba(194,163,107,.35);border-radius:50%}
+.hero-date{font-family:var(--serif);font-size:32px;letter-spacing:.06em;line-height:1.2}
+.hero-badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:20px;padding:3px 12px;font-size:12px;letter-spacing:.12em;vertical-align:middle;margin-left:8px}
+.hero-line{font-size:12.5px;color:#c6afb9;margin:8px 0 16px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;z-index:1}
+.hero-stat{border:1px solid rgba(255,255,255,.16);border-radius:5px;padding:10px 12px;background:rgba(255,255,255,.04)}
+.hero-stat .k{font-size:11px;color:#cbb7c0}
+.hero-stat .v{font-family:var(--serif);font-size:24px;margin-top:3px;line-height:1.25}
+.hero-stat .v small{font-size:12px;color:#d8c4cd;font-family:var(--sans);margin-left:3px}
+.hero-stat .v em{font-style:normal;color:var(--gold)}
+.notice{background:linear-gradient(160deg,#fdf0f5,#fffafc);border:1px solid #f2dbe5;border-radius:var(--radius);padding:17px 19px;margin-bottom:22px;position:relative;box-shadow:var(--shadow-sm)}
+.notice .mark{color:var(--rose-deep);font-size:18px;margin-right:6px}
+.notice p{margin:0 0 12px;font-size:12.5px;color:var(--ink2);letter-spacing:.02em}
+.notice .btn{padding:7px 12px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:linear-gradient(180deg,#fff,#fffcfd);border:1px solid rgba(236,223,228,.9);border-radius:var(--radius);padding:16px 14px;position:relative;overflow:hidden;box-shadow:var(--shadow-sm)}
+.stat::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),rgba(194,163,107,.12))}
+.stat .k{font-size:10.5px;color:var(--muted);letter-spacing:.1em}
+.stat .v{font-family:var(--serif);font-size:29px;line-height:1.25;margin-top:5px}
+.stat .v small{font-size:12px;color:var(--muted);font-family:var(--sans);margin-left:3px}
+#page-finance .stat .v{font-family:"DIN Alternate","Bahnschrift","Segoe UI",var(--sans);font-size:20px;font-weight:600;line-height:1.3;letter-spacing:.01em}
+#page-finance .stat .v small{font-size:11px}
+#page-finance .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#page-finance .stat{padding:13px 12px}
+.stat.hot .v{color:var(--rose-deep)}
+.alert-item{display:flex;gap:10px;align-items:center;background:linear-gradient(180deg,#fff,#fffcfd);border:1px solid rgba(236,223,228,.9);border-radius:var(--radius);padding:13px 16px;margin-bottom:8px;font-size:13px;box-shadow:var(--shadow-sm)}
+.alert-item .dot{width:6px;height:6px;border-radius:50%;background:var(--rose);flex:0 0 auto;box-shadow:0 0 0 3px rgba(199,124,150,.12)}
+.alert-item .dd{margin-left:auto;color:var(--gold);font-size:12px;white-space:nowrap}
+.todos{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.todos span{font-size:11px;background:var(--rose-pale);border:1px solid var(--line);color:var(--ink2);padding:2px 7px;border-radius:2px}
+.todos span.warn{background:#fae8ea;color:var(--danger);border-color:#fae8ea}
+.todos span.gold{background:#f8f1e2;color:#8c6f33;border-color:var(--gold-line)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tabs button{background:linear-gradient(180deg,#fff,#fdfafb);border:1px solid var(--line);border-radius:4px;padding:7px 13px;font-size:12px;color:var(--ink2);box-shadow:0 1px 2px rgba(36,26,32,.03);transition:.18s}
+.tabs button:hover{border-color:var(--gold);color:var(--rose-deep)}
+.tabs button.on{background:linear-gradient(180deg,#a4506f,#8e4160);border-color:#8e4160;color:#fff;box-shadow:0 2px 8px rgba(164,80,111,.2)}
+.subpage{display:none}
+.subpage.on{display:block}
+.table-wrap{overflow-x:auto;border:1px solid rgba(236,223,228,.9);border-radius:var(--radius);background:linear-gradient(180deg,#fff,#fffcfd);box-shadow:var(--shadow-sm)}
+table{border-collapse:collapse;width:100%;font-size:12px;min-width:760px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid rgba(236,223,228,.8);vertical-align:top}
+th{background:linear-gradient(180deg,#fdf9fb,#fbf5f8);color:var(--muted);font-weight:500;white-space:nowrap;letter-spacing:.08em;font-size:11px}
+tbody tr{transition:background .18s}
+tbody tr:hover{background:rgba(251,243,246,.6)}
+tr:last-child td{border-bottom:0}
+td .sm{display:block;color:var(--muted);font-size:11px}
+.money{font-family:"DIN Alternate","Bahnschrift","Segoe UI",var(--sans);font-size:16px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.money.big{font-size:30px;letter-spacing:-.01em}
+.stat .v,.hero-stat .v,.bar-row .val,.card-body b,.table-wrap td,.count{font-variant-numeric:tabular-nums}
+.field{margin:16px 0}
+.field label{display:block;font-size:11.5px;color:var(--ink2);letter-spacing:.1em;margin-bottom:7px}
+.field label .req{color:var(--rose-deep)}
+.field .hint{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.6}
+input[type=text],input[type=date],input[type=number],input[type=tel],select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(180deg,#fff,#fffcfd);color:var(--ink);outline:none;appearance:none;transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(199,124,150,.12)}
+select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239a8a90' stroke-width='1.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+textarea{resize:vertical;min-height:76px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.upload{border:1px dashed rgba(194,163,107,.55);border-radius:var(--radius);padding:18px;text-align:center;color:var(--muted);font-size:12px;background:linear-gradient(180deg,#fff,#fffcfd);transition:border-color .18s,background .18s}
+.upload:hover{border-color:var(--rose);background:var(--rose-pale)}
+.upload .plus{display:block;font-size:22px;color:var(--rose-deep)}
+.note{font-size:12px;color:var(--muted);background:var(--rose-pale);border-left:2px solid var(--rose);padding:10px 12px;border-radius:0 4px 4px 0;margin:12px 0}
+.list-empty{text-align:center;padding:44px 20px;color:var(--muted);font-size:13px;background:var(--white);border:1px dashed var(--line);border-radius:4px}
+.list-empty .big{font-family:var(--serif);font-size:34px;color:var(--rose-soft);display:block;margin-bottom:8px}
+.bar-row{display:flex;align-items:center;gap:10px;margin:10px 0}
+.bar-row .name{width:110px;font-size:12px;flex:0 0 auto}
+.bar-row .bar{flex:1;height:7px;background:var(--rose-pale);border-radius:4px;overflow:hidden}
+.bar-row .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:4px}
+.bar-row .val{width:96px;text-align:right;font-size:12px;color:var(--ink2)}
+.lib-item{display:flex;gap:12px;align-items:flex-start}
+.lib-mark{width:34px;height:34px;flex:0 0 auto;border-radius:4px;background:var(--rose-pale);color:var(--rose-deep);font-family:var(--serif);display:flex;align-items:center;justify-content:center}
+.lib-desc{font-size:12px;color:var(--ink2);margin-top:5px}
+.lib-foot{font-size:11px;color:var(--muted);margin-top:6px}
+.lib-actions{margin-top:8px;display:flex;gap:4px}
+.lib-actions .btn{padding:4px 8px;font-size:11px}
+.set-block{border-top:1px solid var(--line);padding-top:6px;margin-bottom:26px}
+.set-block h3{font-family:var(--serif);font-size:15px;font-weight:500;letter-spacing:.08em}
+.set-block p{font-size:12.5px;color:var(--ink2)}
+.set-block ol{font-size:12.5px;color:var(--ink2);padding-left:20px}
+.fab{position:fixed;right:20px;bottom:86px;width:52px;height:52px;border-radius:50%;border:0;background:linear-gradient(145deg,#b05c7a,#9c4966);color:#fff;font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(164,80,111,.28),inset 0 1px 0 rgba(255,255,255,.18);z-index:30;transition:transform .18s,box-shadow .18s}
+.fab:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(164,80,111,.34)}
+.fab svg,.nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fab svg{width:22px;height:22px;stroke-width:1.8}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:linear-gradient(180deg,rgba(255,255,255,.98),#fff);border-top:1px solid rgba(236,223,228,.9);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 24px rgba(36,26,32,.04)}
+.nav button{flex:1;background:none;border:0;padding:11px 4px 10px;color:var(--muted);font-size:11px;letter-spacing:.1em;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;transition:color .18s,background .18s}
+.nav button .ico{height:19px;display:flex;align-items:center;justify-content:center}
+.nav button.on{color:var(--rose-deep);background:linear-gradient(180deg,rgba(199,124,150,.09),transparent 72%)}
+.nav button.on::before{content:"";position:absolute;top:0;left:28%;right:28%;height:2px;border-radius:0 0 2px 2px;background:linear-gradient(90deg,rgba(194,163,107,.35),var(--gold),rgba(194,163,107,.35))}
+.nav .badge{position:absolute;top:6px;right:calc(50% - 26px);min-width:16px;height:16px;border-radius:8px;background:linear-gradient(145deg,#b05c7a,#a4506f);color:#fff;font-size:10px;line-height:16px;text-align:center;padding:0 4px;box-shadow:0 2px 6px rgba(164,80,111,.28)}
+.overlay{position:fixed;inset:0;background:rgba(36,26,32,.52);backdrop-filter:blur(3px);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.overlay.on{display:flex}
+.sheet{background:linear-gradient(180deg,#fff 0%,#fffbfd 100%);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:28px 24px 32px;max-height:90vh;overflow:auto;box-shadow:0 -12px 48px rgba(36,26,32,.18)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.sheet-head h2{font-family:var(--serif);font-size:20px;font-weight:500;margin:0}
+.sheet-head button{border:0;background:none;color:var(--muted);font-size:22px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:background .18s,color .18s}
+.sheet-head button:hover{background:var(--rose-pale);color:var(--rose-deep)}
+.sheet-head button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.sheet-desc{font-size:12px;color:var(--muted);margin:8px 0 18px}
+.sheet-dark{background:linear-gradient(135deg,#3a2831,#5c3c4b);border-radius:8px;padding:20px 18px;color:#f3e5eb;position:relative;overflow:hidden}
+.sheet-dark .t{font-family:var(--serif);font-size:17px;letter-spacing:.1em}
+.sheet-dark .d{font-size:12px;color:#c6afb9;margin:6px 0 10px}
+.sheet-dark .num{font-family:var(--serif);font-size:30px;color:var(--gold);line-height:1}
+.sheet-dark .li{display:flex;gap:8px;border-top:1px solid rgba(255,255,255,.14);padding:10px 0;font-size:13px}
+.sheet-dark .li b{font-weight:400;color:var(--gold);margin-left:auto;font-size:12px;white-space:nowrap}
+.sheet-dark .li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose);margin-top:8px;flex:0 0 auto}
+.sheet .btn.primary{width:100%;margin-top:18px}
+.footer-note{text-align:center;font-size:11px;color:var(--muted);padding:26px 10px 10px;letter-spacing:.12em}
+/* dashboard modules */
+.kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:linear-gradient(160deg,#fff 0%,#fdf9fb 100%);border:1px solid rgba(236,223,228,.9);border-radius:var(--radius);padding:16px 16px 14px;position:relative;overflow:hidden;box-shadow:var(--shadow-sm)}
+.kpi::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),rgba(194,163,107,.12))}
+.kpi .k{font-size:10.5px;color:var(--muted);letter-spacing:.12em}
+.kpi .v{font-family:var(--serif);font-size:27px;line-height:1.25;margin-top:6px;letter-spacing:.02em}
+.kpi .v small{font-size:11px;color:var(--muted);font-family:var(--sans);margin-left:2px}
+.kpi .trend{font-size:11px;color:var(--rose-deep);margin-top:4px;letter-spacing:.04em}
+.kpi.hot .v{color:var(--rose-deep)}
+.dash-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px}
+.dash-card{background:linear-gradient(180deg,#fff 0%,#fffbfd 100%);border:1px solid rgba(236,223,228,.9);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm)}
+.dash-card h3{font-family:var(--serif);font-size:15px;font-weight:500;letter-spacing:.1em;margin:0 0 5px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.dash-card .sub{font-size:11px;color:var(--muted);margin-bottom:16px;letter-spacing:.02em}
+.dash-card .card-link{font-family:var(--sans);font-size:11px;color:var(--rose-deep);letter-spacing:0;font-weight:500;white-space:nowrap}
+.dash-card[data-goto]{cursor:pointer;transition:border-color .18s,transform .18s,box-shadow .18s}
+.dash-card[data-goto]:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 24px rgba(36,26,32,.1)}
+.cell-link{background:none;border:0;padding:0;color:var(--rose-deep);font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;border-bottom:1px dashed var(--rose)}
+.cell-link:hover{color:var(--rose)}
+.link-card{border-color:var(--gold-line)!important;color:var(--rose-deep)!important}
+.flash{animation:cardflash 1.6s ease-in-out}
+/* 顾客页 · 卡项台账：按顾客聚合，明细可展开 */
+.ledger-list{display:grid;gap:10px}
+.ledger-cust{border:1px solid var(--gold-line);border-radius:8px;background:linear-gradient(180deg,#fff,#fdfafb);overflow:hidden}
+.ledger-cust[open]{border-color:var(--gold);box-shadow:0 6px 20px rgba(36,26,32,.07)}
+.ledger-cust>summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.ledger-cust>summary::-webkit-details-marker{display:none}
+.ledger-cust>summary:hover{background:#fdf8fa}
+.lc-avatar{width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:var(--rose-soft);color:var(--rose-deep);display:flex;align-items:center;justify-content:center;font-size:14px;font-family:var(--serif)}
+.lc-main{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lc-main b{font-size:14px;font-weight:600}
+.lc-sub{font-size:11px;color:var(--muted);width:100%}
+.lc-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.lc-more{font-size:12px;color:var(--rose-deep);border:1px solid var(--gold-line);border-radius:4px;padding:4px 8px;background:#fff}
+.ledger-cust[open] .lc-more{background:var(--rose-deep);border-color:var(--rose-deep);color:#fff}
+.lc-body{padding:0 14px 14px;border-top:1px solid var(--gold-line)}
+.lc-kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+.lc-kv>div{background:#fbf7f9;border:1px solid #f0e7ea;border-radius:6px;padding:9px 10px}
+.lc-kv span{display:block;font-size:11px;color:var(--muted);letter-spacing:.02em}
+.lc-kv b{display:block;font-size:13px;font-weight:600;margin-top:3px;line-height:1.4}
+.lc-kv small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.lc-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lc-cards .card{margin:0;padding:12px}
+.lc-cards .card-name{font-size:14px!important}
+.lc-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+#page-ledger .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:720px){.lc-kv{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-cards{grid-template-columns:1fr}#page-ledger .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@keyframes cardflash{0%,100%{box-shadow:var(--shadow-sm)}30%,70%{box-shadow:0 0 0 3px rgba(194,163,107,.5),0 8px 24px rgba(36,26,32,.12)}}
+.dash-body{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.donut{width:116px;height:116px;flex:0 0 auto;border-radius:50%;position:relative;background:conic-gradient(#b0313f 0 33.33%,#c2a36b 33.33% 66.66%,#4e7a62 66.66% 100%);box-shadow:0 6px 18px rgba(36,26,32,.07)}
+.donut::after{content:"";position:absolute;inset:20px;background:linear-gradient(180deg,#fff,#fdfafb);border-radius:50%;box-shadow:inset 0 1px 3px rgba(36,26,32,.06)}
+.donut .mid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:1}
+.donut .mid b{font-family:var(--serif);font-size:23px;line-height:1}
+.donut .mid span{font-size:10px;color:var(--muted);letter-spacing:.06em}
+.legend{flex:1;min-width:120px;font-size:12px}
+.legend div{display:flex;align-items:center;gap:8px;padding:5px 0;color:var(--ink2)}
+.legend i{width:8px;height:8px;border-radius:2px;flex:0 0 auto;box-shadow:0 1px 3px rgba(36,26,32,.1)}
+.legend b{margin-left:auto;font-family:var(--serif);font-size:15px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:124px;padding-top:8px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
+.bar-col .bar{width:100%;max-width:38px;background:linear-gradient(180deg,rgba(199,124,150,.85),rgba(194,163,107,.9));border-radius:3px 3px 0 0;min-height:2px;box-shadow:0 2px 6px rgba(164,80,111,.12)}
+.bar-col .lab{font-size:10px;color:var(--muted);white-space:nowrap}
+.bar-col .val{font-size:10px;color:var(--ink2);white-space:nowrap}
+.health-row{display:flex;align-items:center;gap:10px;margin:11px 0;font-size:12px;color:var(--ink2)}
+.health-row .name{width:76px;flex:0 0 auto}
+.health-row .track{flex:1;height:7px;border-radius:4px;background:linear-gradient(90deg,#fbf3f6,#f6eaf0);overflow:hidden;box-shadow:inset 0 1px 2px rgba(36,26,32,.05)}
+.health-row .track i{display:block;height:100%;background:linear-gradient(90deg,var(--rose-deep),var(--rose));border-radius:4px}
+.health-row .num{width:30px;text-align:right;font-family:var(--serif);font-size:15px}
+.follow-list{border:1px solid rgba(236,223,228,.9);border-radius:var(--radius);background:linear-gradient(180deg,#fff,#fffcfd);overflow:hidden;box-shadow:var(--shadow-sm)}
+.follow-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 16px;border:0;border-bottom:1px solid rgba(236,223,228,.8);background:none;font-size:13px;color:var(--ink2);transition:background .18s}
+.follow-row:last-child{border-bottom:0}
+.follow-row:hover{background:var(--rose-pale)}
+.follow-row .dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto;background:var(--rose);box-shadow:0 0 0 3px rgba(199,124,150,.12)}
+.follow-row .dd{margin-left:auto;color:var(--gold);font-size:12px;white-space:nowrap}
+.follow-row .tag{font-size:11px;color:var(--muted);white-space:nowrap}
+.follow-row::after{content:"›";margin-left:8px;color:var(--rose-deep);font-size:16px;line-height:1}
+.follow-row:hover{background:var(--rose-pale);padding-left:20px}
+/* 顾客页：待跟进置顶 + 分组折叠 */
+.follow-panel{background:linear-gradient(180deg,#fff,#fffafc);border:1px solid var(--gold-line);border-left:3px solid var(--rose-deep);border-radius:var(--radius);margin:0 0 20px;box-shadow:var(--shadow-sm);overflow:hidden}
+.follow-panel>.fp-head{display:flex;align-items:center;gap:10px;padding:13px 16px;background:linear-gradient(90deg,var(--rose-pale),transparent);border-bottom:1px solid var(--line)}
+.follow-panel>.fp-head b{font-family:var(--serif);font-size:15px;font-weight:500;letter-spacing:.08em}
+.follow-panel>.fp-head .fp-sum{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.group{background:linear-gradient(180deg,#fff,#fffcfd);border:1px solid rgba(236,223,228,.9);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.group>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 16px;background:linear-gradient(90deg,#fff,#fdf9fb);transition:background .18s}
+.group>summary::-webkit-details-marker{display:none}
+.group>summary:hover{background:var(--rose-pale)}
+.group>summary::before{content:"▸";color:var(--rose-deep);font-size:12px;transition:transform .2s}
+.group[open]>summary::before{transform:rotate(90deg)}
+.group>summary b{font-family:var(--serif);font-size:14px;font-weight:500;letter-spacing:.08em}
+.group>summary .gcount{font-size:11px;background:var(--rose-pale);color:var(--rose-deep);border:1px solid var(--line);border-radius:10px;padding:1px 8px}
+.group>summary .gpreview{margin-left:auto;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56%}
+.group .group-body{padding:12px 14px 4px;border-top:1px solid var(--line)}
+.group .card{margin-bottom:10px;box-shadow:none}
+.group .card:hover{box-shadow:var(--shadow-sm)}
+.group-late>summary{border-left:3px solid #c25061}
+.group-soon>summary{border-left:3px solid var(--gold)}
+@media(max-width:520px){.group>summary .gpreview{display:none}.follow-row .tag{display:none}}
+.notice.slim{padding:12px 16px;margin-bottom:14px}
+.notice.slim p{margin:0;font-size:12px;letter-spacing:.02em}
+.subtabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:0 0 20px;padding-bottom:9px;overflow-x:auto}
+.subtabs button{flex:0 0 auto;background:linear-gradient(180deg,#fff,#fdfafb);border:1px solid var(--line);border-radius:4px;padding:8px 16px;font-size:12.5px;color:var(--ink2);box-shadow:0 1px 2px rgba(36,26,32,.03);transition:.18s}
+.subtabs button:hover{border-color:var(--gold);color:var(--rose-deep)}
+.subtabs button.on{background:linear-gradient(180deg,#33252c,#241a20);border-color:#241a20;color:#f3e3ea;box-shadow:0 2px 8px rgba(36,26,32,.16)}
+.lib-backup{display:none}
+.lib-backup.show{display:block}
+.lib-sheet h3{font-family:var(--serif);font-size:15px;font-weight:500;letter-spacing:.06em;margin:18px 0 6px}
+.rule-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.rule-head b{font-family:var(--serif);font-size:17px;font-weight:500}
+.lib-sheet ul{padding-left:20px;font-size:12.5px;color:var(--ink2);line-height:1.8}
+.lib-sheet .muted{font-size:12px}
+@media(min-width:720px){
+  .kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:900px){
+  .layout{gap:0}
+  .main{padding:30px 34px 60px}
+  .nav{position:sticky;inset:0 auto auto;width:210px;height:100vh;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding:26px 0;gap:2px;background:var(--white)}
+  .nav button{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:14px;padding:12px 26px;font-size:13px}
+  .nav button.on::before{top:8px;bottom:8px;left:0;right:auto;width:2px;height:auto}
+  .nav .badge{right:22px;top:8px}
+  .fab{bottom:28px;right:28px}
+  .overlay{align-items:center}
+  .sheet{border-radius:14px}
+}
+@media(max-width:520px){
+  #page-finance .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-grid{grid-template-columns:1fr}
+  .hero-date{font-size:27px}
+  .hero-badge{margin-left:4px;font-size:11px;padding:2px 8px}
+  .hero-stat{padding:8px}
+  .hero-stat .v{font-size:20px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-en">ROSE ATELIER</div>
+  <div class="brand-cn">顾 客 档 案 室</div>
+  <div class="topbar-sub">每一次操作，都有据可查</div>
+  <div class="topbar-date"><span class="ver">v27 新版</span>2026.12.01 周二</div>
+</header>
+
+<div class="layout">
+<main class="main">
+
+<div class="back-bar" id="backBar">
+  <button class="back-btn" id="backBtn"><span class="arr">←</span><span id="backLabel">返回</span></button>
+  <span class="back-hint">也可按浏览器返回键</span>
+</div>
+
+<!-- ========== I 总览 ========== -->
+<section class="page on" id="page-overview">
+  <div class="page-head">
+    <div class="page-kicker">Overview</div>
+    <h1 class="page-title">今日总览</h1>
+    <div class="page-desc">默认 30 天周期 · 提前 5 天提醒 · 2026.12.01 周二</div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="k">在册顾客</div><div class="v">6<small>位</small></div><div class="trend">累计操作 18 次</div></div>
+    <div class="kpi hot"><div class="k">待回访</div><div class="v">4<small>位</small></div><div class="trend">含逾期 2 位</div></div>
+    <div class="kpi"><div class="k">本月实收</div><div class="v">¥1,280</div><div class="trend">累计 ¥32,880</div></div>
+    <div class="kpi"><div class="k">未划扣次数</div><div class="v">23<small>次</small></div><div class="trend">待跟进需求 2 条</div></div>
+  </div>
+
+  <div class="notice slim"><p><span class="mark">✦</span>当前为 6 位示例顾客，仅供熟悉功能；录入自己的顾客前可在「我的」清空示例。</p></div>
+
+  <div class="dash-grid">
+    <div class="dash-card" data-goto="clients">
+      <h3>回访分布<span class="card-link">查看详情 →</span></h3><div class="sub">按建议回访日与提前 5 天提醒统计</div>
+      <div class="dash-body">
+        <div class="donut"><div class="mid"><b>6</b><span>位顾客</span></div></div>
+        <div class="legend">
+          <div><i style="background:#b0313f"></i>已逾期<b>2</b></div>
+          <div><i style="background:#c2a36b"></i>7 天内<b>2</b></div>
+          <div><i style="background:#4e7a62"></i>正常<b>2</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="dash-card">
+      <h3>实收趋势</h3><div class="sub">近 6 个月 · 实收口径，待确认不计入</div>
+      <div class="bars">
+        <div class="bar-col"><span class="val">0</span><div class="bar" style="height:2%"></div><span class="lab">7月</span></div>
+        <div class="bar-col"><span class="val">0</span><div class="bar" style="height:2%"></div><span class="lab">8月</span></div>
+        <div class="bar-col"><span class="val">0</span><div class="bar" style="height:2%"></div><span class="lab">9月</span></div>
+        <div class="bar-col"><span class="val">5k</span><div class="bar" style="height:25%"></div><span class="lab">10月</span></div>
+        <div class="bar-col"><span class="val">0</span><div class="bar" style="height:2%"></div><span class="lab">11月</span></div>
+        <div class="bar-col"><span class="val">1.28k</span><div class="bar" style="height:7%"></div><span class="lab">12月</span></div>
+      </div>
+    </div>
+    <div class="dash-card" data-goto="ledger">
+      <h3>卡项健康度<span class="card-link">查看详情 →</span></h3><div class="sub">在册卡项 8 张 · 当日操作 0 次</div>
+      <div class="health-row"><span class="name">余次告急</span><span class="track"><i style="width:38%"></i></span><span class="num">3</span></div>
+      <div class="health-row"><span class="name">即将到期</span><span class="track"><i style="width:13%;background:var(--gold)"></i></span><span class="num">1</span></div>
+      <div class="health-row"><span class="name">未划扣</span><span class="track"><i style="width:72%"></i></span><span class="num">23</span></div>
+      <div class="muted" style="font-size:11px;margin-top:10px">数据来自卡项台账与财务模块</div>
+    </div>
+    <div class="dash-card" data-goto="library">
+      <h3>项目与操作<span class="card-link">查看详情 →</span></h3><div class="sub">来自项目库与录入模块</div>
+      <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+        <div class="stat"><div class="k">主营项目</div><div class="v">10<small>项</small></div></div>
+        <div class="stat"><div class="k">优先选</div><div class="v">4<small>项</small></div></div>
+        <div class="stat"><div class="k">累计操作</div><div class="v">18<small>次</small></div></div>
+        <div class="stat"><div class="k">今日录入</div><div class="v">0<small>次</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="margin:16px 0 4px"><button class="btn gold" data-goto="clients">查看顾客档案 →</button><button class="btn" data-goto="record">＋ 录入本次操作</button></div>
+
+  <div class="legacy-overview" hidden>
+  <div class="hero">
+    <div><span class="hero-date">2026.12.01</span><span class="hero-badge">周二 · TODAY</span></div>
+    <div class="hero-line">6 位在册顾客 · 累计 18 次操作 · 默认 30 天周期，提前 5 天提醒</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="k">待回访</div><div class="v">4<small>位</small></div></div>
+      <div class="hero-stat"><div class="k">本月实收 · 看台账 ↗</div><div class="v">¥1,280</div></div>
+      <div class="hero-stat"><div class="k">未划扣 / 需求</div><div class="v">23<small>次</small> · <em>2 条</em></div></div>
+    </div>
+  </div>
+
+  <div class="notice">
+    <p><span class="mark">✦</span><b>当前是 6 位示例顾客</b>，用来熟悉功能，不是你的真实档案。<br>开始录入自己的顾客前，建议先清空，避免和示例混在一起。</p>
+    <div class="row"><button class="btn rose" data-goto="settings">清空示例，开始使用</button><button class="btn ghost" data-goto="settings">去设置页</button></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">在册顾客</div><div class="v">6<small>位</small></div></div>
+    <div class="stat hot"><div class="k">待回访</div><div class="v">4<small>位</small></div></div>
+    <div class="stat"><div class="k">累计操作</div><div class="v">18<small>次</small></div></div>
+  </div>
+
+  <h2 class="section-title">需要回访了 <span class="count">以下顾客已进入提醒窗口，建议现在联系</span></h2>
+  <div class="alert-item"><span class="dot"></span><span>示例·周小姐</span><span class="dd">已逾期 5 天 · 2026.11.26</span></div>
+  <div class="alert-item"><span class="dot"></span><span>示例·王女士</span><span class="dd">已逾期 1 天 · 2026.11.30</span></div>
+  <div class="alert-item"><span class="dot"></span><span>示例·林小姐</span><span class="dd">还有 3 天 · 2026.12.04</span></div>
+  <div class="alert-item"><span class="dot"></span><span>示例·陈女士</span><span class="dd">还有 5 天 · 2026.12.06</span></div>
+
+  <h2 class="section-title">跟进雷达 <span class="count">5 位需要主动联系</span></h2>
+
+  <div class="card hot">
+    <div class="card-top"><div class="avatar">周</div><div><div class="card-name">示例·周小姐</div><div class="card-sub">上次 2026.10.27 · 肉毒素（除皱 / 瘦脸） · 建议 2026.11.26</div></div></div>
+    <div class="todos"><span class="warn">回访已逾期 5 天</span><span class="warn">第 1 张 次数已用完</span><span class="gold">第 1 张 还有 18 天到期</span></div>
+    <div class="card-body muted">3 项待办</div>
+    <div class="card-actions"><button class="btn">生成微信话术</button><button class="btn" data-goto="clients">看档案</button><button class="btn">今天已联系</button></div>
+  </div>
+
+  <div class="card">
+    <div class="card-top"><div class="avatar">苏</div><div><div class="card-name">示例·苏小姐</div><div class="card-sub">上次 2026.11.11 · 皮秒 / 超皮秒祛斑 · 建议 2026.12.11</div></div></div>
+    <div class="todos"><span class="warn">第 2 张 次数已用完</span><span class="warn">第 1 张 只剩 1 次</span></div>
+    <div class="card-body muted">2 项待办</div>
+    <div class="card-actions"><button class="btn">生成微信话术</button><button class="btn" data-goto="clients">看档案</button><button class="btn">今天已联系</button></div>
+  </div>
+
+  <div class="card soon">
+    <div class="card-top"><div class="avatar">林</div><div><div class="card-name">示例·林小姐</div><div class="card-sub">上次 2026.11.04 · 光子嫩肤 M22 / IPL · 建议 2026.12.04</div></div></div>
+    <div class="todos"><span class="gold">还有 3 天该回访</span><span>1 条需求待推进</span></div>
+    <div class="card-body muted">2 项待办</div>
+    <div class="card-actions"><button class="btn">生成微信话术</button><button class="btn" data-goto="clients">看档案</button><button class="btn">今天已联系</button></div>
+  </div>
+
+  <div class="card hot">
+    <div class="card-top"><div class="avatar">王</div><div><div class="card-name">示例·王女士</div><div class="card-sub">上次 2026.10.31 · 果酸焕肤 / 化学剥脱 · 建议 2026.11.30</div></div></div>
+    <div class="todos"><span class="warn">回访已逾期 1 天</span></div>
+    <div class="card-body muted">1 项待办</div>
+    <div class="card-actions"><button class="btn">生成微信话术</button><button class="btn" data-goto="clients">看档案</button><button class="btn">今天已联系</button></div>
+  </div>
+
+  <div class="card soon">
+    <div class="card-top"><div class="avatar">陈</div><div><div class="card-name">示例·陈女士</div><div class="card-sub">上次 2026.11.06 · 水光针 + 黑金超光子（DPL / 精准脉冲光） · 建议 2026.12.06</div></div></div>
+    <div class="todos"><span class="gold">还有 5 天该回访</span></div>
+    <div class="card-body muted">1 项待办</div>
+    <div class="card-actions"><button class="btn">生成微信话术</button><button class="btn" data-goto="clients">看档案</button><button class="btn">今天已联系</button></div>
+  </div>
+
+  <h2 class="section-title">近期回访 <span class="count">4 位</span></h2>
+
+  <div class="card hot">
+    <div class="card-top"><div class="avatar">周</div><div><div class="card-name">示例·周小姐</div><div class="card-sub">开卡 2026.08.28（首次做项目）· 已操作 3 次 · 上次 肉毒素（除皱 / 瘦脸）</div></div><span class="chip red right">已逾期 5 天</span></div>
+    <div class="card-body"><p class="rose">下次建议 2026.11.26 周四 · 30 天周期</p><p>第 1 张 · 次卡 肉毒素 3 次卡 · 0 次 · 剩 18 天</p><p class="muted">可做：肉毒素（除皱 / 瘦脸）</p></div>
+  </div>
+  <div class="card hot">
+    <div class="card-top"><div class="avatar">王</div><div><div class="card-name">示例·王女士</div><div class="card-sub">开卡 2026.10.01（首次做项目）· 已操作 2 次 · 上次 果酸焕肤 / 化学剥脱</div></div><span class="chip red right">已逾期 1 天</span></div>
+    <div class="card-body"><p class="rose">下次建议 2026.11.30 周一 · 30 天周期</p><p>共 2 张卡（详情里逐张查看）</p><p>第 1 张 · 次卡 果酸焕肤 8 次卡 · 6 次 · 剩 42 天</p><p class="muted">可做：果酸焕肤 / 化学剥脱 / 热玛吉 FLX / 超声炮 / 聚焦超声 / 黄金微射频 / 微针射频</p></div>
+  </div>
+  <div class="card soon">
+    <div class="card-top"><div class="avatar">林</div><div><div class="card-name">示例·林小姐</div><div class="card-sub">开卡 2026.10.05（首次做项目）· 已操作 2 次 · 上次 光子嫩肤 M22 / IPL</div></div><span class="chip gold right">还有 3 天</span></div>
+    <div class="card-body"><p class="rose">下次建议 2026.12.04 周五 · 30 天周期</p><p>第 1 张 · 次卡 光子嫩肤 10 次卡 · 8 次 · 剩 210 天</p><p class="muted">可做：光子嫩肤 M22 / IPL</p></div>
+  </div>
+  <div class="card soon">
+    <div class="card-top"><div class="avatar">陈</div><div><div class="card-name">示例·陈女士</div><div class="card-sub">开卡 2026.09.07（首次做项目）· 已操作 3 次 · 上次 水光针 + 黑金超光子（DPL / 精准脉冲光）</div></div><span class="chip gold right">还有 5 天</span></div>
+    <div class="card-body"><p class="rose">下次建议 2026.12.06 周日 · 30 天周期</p><p>第 1 张 · 年卡 全年焕肤年卡 · 水光 / 黑金超光子 · 不限次 · 剩 280 天</p><p class="muted">可做：水光针 / 黑金超光子（DPL / 精准脉冲光） / 红蓝光 / 舒敏修复 / 小气泡 / 深层清洁</p></div>
+  </div>
+
+  <h2 class="section-title">全部顾客 <span class="count">按回访日排序</span></h2>
+
+  <div class="card hot">
+    <div class="card-top"><div class="avatar">周</div><div><div class="card-name">示例·周小姐</div><div class="card-sub">开卡 2026.08.28（首次做项目）· 已操作 3 次 · 上次 肉毒素（除皱 / 瘦脸）</div></div><span class="chip red right">已逾期 5 天</span></div>
+    <div class="card-body"><p class="rose">下次建议 2026.11.26 周四 · 30 天周期</p><p>第 1 张 · 次卡 肉毒素 3 次卡 · 0 次 · 剩 18 天</p><p class="muted">可做：肉毒素（除皱 / 瘦脸）</p></div>
+  </div>
+  <div class="card hot">
+    <div class="card-top"><div class="avatar">王</div><div><div class="card-name">示例·王女士</div><div class="card-sub">开卡 2026.10.01（首次做项目）· 已操作 2 次 · 上次 果酸焕肤 / 化学剥脱</div></div><span class="chip red right">已逾期 1 天</span></div>
+    <div class="card-body"><p class="rose">下次建议 2026.11.30 周一 · 30 天周期</p><p>共 2 张卡（详情里逐张查看）</p><p>第 1 张 · 次卡 果酸焕肤 8 次卡 · 6 次 · 剩 42 天</p><p class="muted">可做：果酸焕肤 / 化学剥脱 / 热玛吉 FLX / 超声炮 / 聚焦超声 / 黄金微射频 / 微针射频</p></div>
+  </div>
+  <div class="card soon">
+    <div class="card-top"><div class="avatar">林</div><div><div class="card-name">示例·林小姐</div><div class="card-sub">开卡 2026.10.05（首次做项目）· 已操作 2 次 · 上次 光子嫩肤 M22 / IPL</div></div><span class="chip gold right">还有 3 天</span></div>
+    <div class="card-body"><p class="rose">下次建议 2026.12.04 周五 · 30 天周期</p><p>第 1 张 · 次卡 光子嫩肤 10 次卡 · 8 次 · 剩 210 天</p><p class="muted">可做：光子嫩肤 M22 / IPL</p></div>
+  </div>
+  <div class="card soon">
+    <div class="card-top"><div class="avatar">陈</div><div><div class="card-name">示例·陈女士</div><div class="card-sub">开卡 2026.09.07（首次做项目）· 已操作 3 次 · 上次 水光针 + 黑金超光子（DPL / 精准脉冲光）</div></div><span class="chip gold right">还有 5 天</span></div>
+    <div class="card-body"><p class="rose">下次建议 2026.12.06 周日 · 30 天周期</p><p>第 1 张 · 年卡 全年焕肤年卡 · 水光 / 黑金超光子 · 不限次 · 剩 280 天</p><p class="muted">可做：水光针 / 黑金超光子（DPL / 精准脉冲光） / 红蓝光 / 舒敏修复 / 小气泡 / 深层清洁</p></div>
+  </div>
+  <div class="card good">
+    <div class="card-top"><div class="avatar">苏</div><div><div class="card-name">示例·苏小姐</div><div class="card-sub">开卡 2026.08.13（首次做项目）· 已操作 4 次 · 上次 皮秒 / 超皮秒祛斑</div></div><span class="chip">还有 10 天</span></div>
+    <div class="card-body"><p class="rose">下次建议 2026.12.11 周五 · 30 天周期</p><p>共 2 张卡（详情里逐张查看）</p><p>第 1 张 · 次卡 皮秒祛斑 5 次卡 · 1 次 · 剩 150 天</p><p class="muted">可做：皮秒 / 超皮秒祛斑</p></div>
+  </div>
+  <div class="card good">
+    <div class="card-top"><div class="avatar">何</div><div><div class="card-name">示例·何女士</div><div class="card-sub">开卡 2026.08.21（首次做项目）· 已操作 4 次 · 上次 小气泡 / 深层清洁</div></div><span class="chip">还有 18 天</span></div>
+    <div class="card-body"><p class="rose">下次建议 2026.12.19 周六 · 30 天周期</p><p>第 1 张 · 次卡 小气泡 12 次卡 · 8 次 · 已过期 5 天</p><p class="muted">可做：小气泡 / 深层清洁</p></div>
+  </div>
+  </div>
+</section>
+
+<!-- ========== II 顾客 · 卡项台账 ========== -->
+<section class="page" id="page-ledger">
+  <div class="page-head">
+    <div class="page-kicker">Clients · Ledger</div>
+    <h1 class="page-title">顾客</h1>
+    <div class="page-desc">卡项台账 · 每位顾客的卡项明细与服务档案一一对应</div>
+  </div>
+  <div class="subtabs"><button data-sub="clients">顾客档案</button><button class="on" data-sub="ledger">卡项台账</button><button data-sub="record">录入本次操作</button></div>
+  <h2 class="section-title">卡项台账 <span class="count">开卡卡项 · 当日所做项目 · 剩余次数 · 按顾客展开</span></h2>
+  <div class="note">台账已并入【顾客】。点「明细」展开该顾客逐张卡的划扣、余次与到期；点「看顾客档案」直达同一位顾客的服务脉络。</div>
+  <div class="stats">
+    <div class="stat"><div class="k">在册卡项</div><div class="v">8<small>张</small></div></div>
+    <div class="stat hot"><div class="k">余次告急</div><div class="v">3<small>张</small></div></div>
+    <div class="stat"><div class="k">即将到期</div><div class="v">1<small>张</small></div></div>
+    <div class="stat"><div class="k">今日操作</div><div class="v">0<small>次</small></div></div>
+  </div>
+  <h2 class="section-title">当日所做项目 <span class="count">2026.12.01 周二</span></h2>
+  <div class="list-empty"><span class="big">◇</span>今天还没有录入操作</div>
+  <div class="row" style="margin-top:12px"><button class="btn gold">年卡内容汇总</button><button class="btn">导出台账 CSV</button><button class="btn ghost">字段说明</button></div>
+
+  <h2 class="section-title">按顾客查看 <span class="count">6 位 · 展开看逐张卡，收起后只显示概要</span></h2>
+  <div class="ledger-list">
+    <details class="ledger-cust" id="ledger-row-zhou">
+      <summary><span class="lc-avatar">周</span><span class="lc-main"><b>示例·周小姐</b><span class="chip">1 张卡</span><span class="lc-sub">2026.08.28 开卡 · 回访已逾期 5 天</span></span><span class="lc-right"><span class="chip red">余次告急</span><span class="lc-more">明细</span></span></summary>
+      <div class="lc-body">
+        <div class="lc-kv">
+          <div><span>当日所做项目</span><b>肉毒素（除皱 / 瘦脸）</b><small>2026.10.27</small></div>
+          <div><span>剩余次数</span><b>0 / 3 次</b><small>已用完</small></div>
+          <div><span>剩余时间</span><b>剩 18 天</b><small>2026.12.19 到期</small></div>
+          <div><span>下次回访</span><b style="color:#b0313f">2026.11.26</b><small>已逾期 5 天</small></div>
+        </div>
+        <div class="lc-cards">
+          <div class="card" id="ledger-card-zhou"><div class="card-name">肉毒素 3 次卡 <span class="chip">次卡</span><span class="chip red">已到期 / 已用完</span></div><div class="card-body"><p>已划扣 <b>3</b> 次　未划扣 <b>0</b> 次　剩 18 天</p><p>可做：肉毒素（除皱 / 瘦脸）</p><p class="muted">还没有划扣记录（含手动设置的已用次数 3）</p></div></div>
+        </div>
+        <div class="lc-foot"><span>最近交流：2026.10.27 · 最近工作忙，说可能要缓一缓再来（1 次交流）</span><button class="btn ghost" data-cust="zhou">看顾客档案 →</button></div>
+      </div>
+    </details>
+    <details class="ledger-cust" id="ledger-row-wang">
+      <summary><span class="lc-avatar">王</span><span class="lc-main"><b>示例·王女士</b><span class="chip">2 张卡</span><span class="lc-sub">2026.10.01 开卡 · 回访已逾期 1 天</span></span><span class="lc-right"><span class="chip red">回访逾期</span><span class="lc-more">明细</span></span></summary>
+      <div class="lc-body">
+        <div class="lc-kv">
+          <div><span>当日所做项目</span><b>果酸焕肤 / 化学剥脱</b><small>2026.10.31</small></div>
+          <div><span>剩余次数</span><b>6 / 8 次</b><small>组合卡不限次</small></div>
+          <div><span>剩余时间</span><b>42 天 / 335 天</b><small>2027.01.12 到期</small></div>
+          <div><span>下次回访</span><b style="color:#b0313f">2026.11.30</b><small>已逾期 1 天</small></div>
+        </div>
+        <div class="lc-cards">
+          <div class="card" id="ledger-card-wang"><div class="card-name">果酸焕肤 8 次卡 <span class="chip">次卡</span></div><div class="card-body"><p>已划扣 <b>2</b> 次　未划扣 <b>6</b> 次　剩 42 天</p><p>可做：果酸焕肤 / 化学剥脱</p><p class="muted">还没有划扣记录（含手动设置的已用次数 2）</p></div></div>
+          <div class="card" id="ledger-card-wang2"><div class="card-name">组合卡 · 抗衰三件套 <span class="chip gold">组合卡·不限次</span></div><div class="card-body"><p>已划扣 <b>0</b> 次　未划扣 <b>不限次</b>　剩 335 天</p><p>可做：热玛吉 FLX / 超声炮 / 聚焦超声 / 黄金微射频 / 微针射频</p><p class="muted">限时不限次：抗衰三件套随便做</p></div></div>
+        </div>
+        <div class="lc-foot"><span>最近交流：暂无交流</span><button class="btn ghost" data-cust="wang">看顾客档案 →</button></div>
+      </div>
+    </details>
+    <details class="ledger-cust" id="ledger-row-lin">
+      <summary><span class="lc-avatar">林</span><span class="lc-main"><b>示例·林小姐</b><span class="chip">1 张卡</span><span class="lc-sub">2026.10.05 开卡 · 回访还有 3 天</span></span><span class="lc-right"><span class="chip gold">需求待推进</span><span class="lc-more">明细</span></span></summary>
+      <div class="lc-body">
+        <div class="lc-kv">
+          <div><span>当日所做项目</span><b>光子嫩肤 M22 / IPL</b><small>2026.11.04</small></div>
+          <div><span>剩余次数</span><b>8 / 10 次</b><small>余量充足</small></div>
+          <div><span>剩余时间</span><b>剩 210 天</b><small>2027.06.29 到期</small></div>
+          <div><span>下次回访</span><b>2026.12.04</b><small style="color:#c2a36b">还有 3 天</small></div>
+        </div>
+        <div class="lc-cards">
+          <div class="card" id="ledger-card-lin"><div class="card-name">光子嫩肤 10 次卡 <span class="chip">次卡</span></div><div class="card-body"><p>已划扣 <b>2</b> 次　未划扣 <b>8</b> 次　剩 210 天</p><p>可做：光子嫩肤 M22 / IPL</p><p class="muted">还没有划扣记录（含手动设置的已用次数 2）</p></div></div>
+        </div>
+        <div class="lc-foot"><span>最近交流：2026.11.04 · 聊到下个月有重要场合，希望状态透亮上镜，问了做完能不能马上上妆</span><button class="btn ghost" data-cust="lin">看顾客档案 →</button></div>
+      </div>
+    </details>
+    <details class="ledger-cust" id="ledger-row-chen">
+      <summary><span class="lc-avatar">陈</span><span class="lc-main"><b>示例·陈女士</b><span class="chip">1 张卡</span><span class="lc-sub">2026.09.07 开卡 · 回访还有 5 天</span></span><span class="lc-right"><span class="chip gold">年卡回访</span><span class="lc-more">明细</span></span></summary>
+      <div class="lc-body">
+        <div class="lc-kv">
+          <div><span>当日所做项目</span><b>水光针 + 黑金超光子</b><small>2026.11.06 · 2 项</small></div>
+          <div><span>剩余次数</span><b>不限次</b><small>每月 1 次水光或超光子</small></div>
+          <div><span>剩余时间</span><b>剩 280 天</b><small>2027.09.07 到期</small></div>
+          <div><span>下次回访</span><b>2026.12.06</b><small style="color:#c2a36b">还有 5 天</small></div>
+        </div>
+        <div class="lc-cards">
+          <div class="card" id="ledger-card-chen"><div class="card-name">全年焕肤年卡 · 水光 / 黑金超光子 <span class="chip gold">年卡</span></div><div class="card-body"><p>已划扣 <b>3</b> 次　未划扣 <b>不限次</b>　剩 280 天</p><p>可做：水光针 / 黑金超光子 / 红蓝光 / 舒敏修复 / 小气泡 / 深层清洁</p><p class="muted">还没有划扣记录（含手动设置的已用次数 3）</p></div></div>
+        </div>
+        <div class="lc-foot"><span>最近交流：2026.11.06 · 她说最怕年卡约不上，希望周末也能安排</span><button class="btn ghost" data-cust="chen">看顾客档案 →</button></div>
+      </div>
+    </details>
+    <details class="ledger-cust" id="ledger-row-su">
+      <summary><span class="lc-avatar">苏</span><span class="lc-main"><b>示例·苏小姐</b><span class="chip">2 张卡</span><span class="lc-sub">2026.08.13 开卡 · 回访还有 10 天</span></span><span class="lc-right"><span class="lc-more">明细</span></span></summary>
+      <div class="lc-body">
+        <div class="lc-kv">
+          <div><span>当日所做项目</span><b>皮秒 / 超皮秒祛斑</b><small>2026.11.11</small></div>
+          <div><span>剩余次数</span><b>1 / 5 次</b><small>储值余额 ¥4,200</small></div>
+          <div><span>剩余时间</span><b>150 天 / 300 天</b><small>2027.04.30 到期</small></div>
+          <div><span>下次回访</span><b>2026.12.11</b><small>还有 10 天</small></div>
+        </div>
+        <div class="lc-cards">
+          <div class="card" id="ledger-card-su"><div class="card-name">皮秒祛斑 5 次卡 <span class="chip">次卡</span></div><div class="card-body"><p>已划扣 <b>4</b> 次　未划扣 <b>1</b> 次　剩 150 天</p><p>可做：皮秒 / 超皮秒祛斑</p><p class="muted">还没有划扣记录（含手动设置的已用次数 4）</p></div></div>
+          <div class="card" id="ledger-card-su2"><div class="card-name">储值卡 · 5000 送 500 <span class="chip">储值卡</span></div><div class="card-body"><p>余额 <b>¥4,200</b>　剩 300 天</p><p class="muted">充值 5000 送 500，消费按实际金额扣余额</p></div></div>
+        </div>
+        <div class="lc-foot"><span>最近交流：暂无交流</span><button class="btn ghost" data-cust="su">看顾客档案 →</button></div>
+      </div>
+    </details>
+    <details class="ledger-cust" id="ledger-row-he">
+      <summary><span class="lc-avatar">何</span><span class="lc-main"><b>示例·何女士</b><span class="chip">1 张卡</span><span class="lc-sub">2026.08.21 开卡 · 卡项已过期 5 天</span></span><span class="lc-right"><span class="chip red">卡已过期</span><span class="lc-more">明细</span></span></summary>
+      <div class="lc-body">
+        <div class="lc-kv">
+          <div><span>当日所做项目</span><b>小气泡 / 深层清洁</b><small>2026.11.19</small></div>
+          <div><span>剩余次数</span><b>8 / 12 次</b><small>余量未用完</small></div>
+          <div><span>剩余时间</span><b style="color:#b0313f">已过期 5 天</b><small>2026.11.26 到期</small></div>
+          <div><span>下次回访</span><b>2026.12.19</b><small>还有 18 天</small></div>
+        </div>
+        <div class="lc-cards">
+          <div class="card" id="ledger-card-he"><div class="card-name">小气泡 12 次卡 <span class="chip">次卡</span><span class="chip red">已到期 / 已用完</span></div><div class="card-body"><p>已划扣 <b>4</b> 次　未划扣 <b>8</b> 次　已过期 5 天</p><p>可做：小气泡 / 深层清洁</p><p class="muted">还没有划扣记录（含手动设置的已用次数 4）</p></div></div>
+        </div>
+        <div class="lc-foot"><span>最近交流：暂无交流</span><button class="btn ghost" data-cust="he">看顾客档案 →</button></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ========== III 顾客档案 ========== -->
+<section class="page" id="page-clients">
+  <div class="page-head">
+    <div class="page-kicker">Clients</div>
+    <h1 class="page-title">顾客</h1>
+    <div class="page-desc">档案与录入合并 · 开卡卡项 · 剩余次数 · 皮肤记录</div>
+  </div>
+  <div class="subtabs"><button class="on" data-sub="clients">顾客档案</button><button data-sub="ledger">卡项台账</button><button data-sub="record">录入本次操作</button></div>
+
+  <!-- 首页待跟进整体搬到顾客页顶部 -->
+  <div class="follow-panel">
+    <div class="fp-head"><b>待跟进 · 4 位</b><span class="fp-sum">按紧急程度排序 · 点击直达档案</span></div>
+    <a class="follow-row" href="#client-zhou"><span class="dot"></span><span>示例·周小姐</span><span class="tag">次数已用完</span><span class="dd">已逾期 5 天</span></a>
+    <a class="follow-row" href="#client-wang"><span class="dot"></span><span>示例·王女士</span><span class="tag">回访提醒</span><span class="dd">已逾期 1 天</span></a>
+    <a class="follow-row" href="#client-lin"><span class="dot"></span><span>示例·林小姐</span><span class="tag">需求待推进</span><span class="dd">还有 3 天</span></a>
+    <a class="follow-row" href="#client-chen"><span class="dot"></span><span>示例·陈女士</span><span class="tag">年卡回访</span><span class="dd">还有 5 天</span></a>
+  </div>
+
+  <div class="row" style="margin:0 0 12px"><button class="btn primary">＋ 新建顾客档案</button><button class="btn gold">导出回访日历</button></div>
+  <div class="field"><input type="text" placeholder="搜索姓名 / 电话 / 项目 / 卡项 / 需求 / 交流"></div>
+
+  <details class="group group-late" open>
+    <summary><b>已逾期</b><span class="gcount">2 位</span><span class="gpreview">周小姐 5 天 · 王女士 1 天</span></summary>
+    <div class="group-body">
+      <div class="card hot" id="client-zhou">
+        <div class="card-top"><div class="avatar">周</div><div><div class="card-name">示例·周小姐</div><div class="card-sub">开卡 2026.08.28（首次做项目）· 已操作 3 次 · 上次 肉毒素（除皱 / 瘦脸）</div></div><span class="chip red right">已逾期 5 天</span></div>
+        <div class="card-body"><p>最近皮肤：轻微泛红，冷敷后缓解，无水疱</p><p class="rose">下次建议 2026.11.26 周四 · 30 天周期</p><p>第 1 张 · 次卡 肉毒素 3 次卡 · 0 次 · 剩 18 天</p><p class="muted">可做：肉毒素（除皱 / 瘦脸）</p><div class="card-actions"><button class="btn ghost link-card" data-card="zhou">卡项明细 →</button></div></div>
+      </div>
+      <div class="card hot" id="client-wang">
+        <div class="card-top"><div class="avatar">王</div><div><div class="card-name">示例·王女士</div><div class="card-sub">开卡 2026.10.01（首次做项目）· 已操作 2 次 · 上次 果酸焕肤 / 化学剥脱</div></div><span class="chip red right">已逾期 1 天</span></div>
+        <div class="card-body"><p>最近皮肤：轻微泛红，冷敷后缓解，无水疱</p><p class="rose">下次建议 2026.11.30 周一 · 30 天周期</p><p>共 2 张卡</p><p>第 1 张 · 次卡 果酸焕肤 8 次卡 · 6 次 · 剩 42 天</p><p>第 2 张 · 组合卡·不限次 组合卡 · 抗衰三件套 · 不限次 · 剩 335 天</p><p class="muted">可做：果酸焕肤 / 化学剥脱 / 热玛吉 FLX / 超声炮 / 聚焦超声 / 黄金微射频 / 微针射频</p><div class="card-actions"><button class="btn ghost link-card" data-card="wang">卡项明细 →</button></div></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="group group-soon">
+    <summary><b>到期倒计时</b><span class="gcount">4 位</span><span class="gpreview">林 3 天 · 陈 5 天 · 苏 10 天 · 何 18 天</span></summary>
+    <div class="group-body">
+      <div class="card soon" id="client-lin">
+        <div class="card-top"><div class="avatar">林</div><div><div class="card-name">示例·林小姐</div><div class="card-sub">开卡 2026.10.05（首次做项目）· 已操作 2 次 · 上次 光子嫩肤 M22 / IPL</div></div><span class="chip gold right">还有 3 天</span></div>
+        <div class="card-body"><p>最近皮肤：轻微泛红，冷敷后缓解，无水疱</p><p class="rose">下次建议 2026.12.04 周五 · 30 天周期</p><p class="rose">最近反馈：2026.11.11 · 顾客自己说上妆更服帖了，主动问下次能不能加做一次水光</p><p><span class="chip rose">待跟进需求 2 条</span></p><p>第 1 张 · 次卡 光子嫩肤 10 次卡 · 8 次 · 剩 210 天</p><p class="muted">可做：光子嫩肤 M22 / IPL</p><div class="card-actions"><button class="btn ghost link-card" data-card="lin">卡项明细 →</button></div></div>
+      </div>
+      <div class="card soon" id="client-chen">
+        <div class="card-top"><div class="avatar">陈</div><div><div class="card-name">示例·陈女士</div><div class="card-sub">开卡 2026.09.07（首次做项目）· 已操作 3 次 · 上次 水光针 + 黑金超光子（DPL / 精准脉冲光）</div></div><span class="chip gold right">还有 5 天</span></div>
+        <div class="card-body"><p>最近皮肤：轻微泛红，冷敷后缓解，无水疱</p><p class="rose">下次建议 2026.12.06 周日 · 30 天周期</p><p>第 1 张 · 年卡 全年焕肤年卡 · 水光 / 黑金超光子 · 不限次 · 剩 280 天</p><p class="muted">可做：水光针 / 黑金超光子（DPL / 精准脉冲光） / 红蓝光 / 舒敏修复 / 小气泡 / 深层清洁</p><div class="card-actions"><button class="btn ghost link-card" data-card="chen">卡项明细 →</button></div></div>
+      </div>
+      <div class="card good" id="client-su">
+        <div class="card-top"><div class="avatar">苏</div><div><div class="card-name">示例·苏小姐</div><div class="card-sub">开卡 2026.08.13（首次做项目）· 已操作 4 次 · 上次 皮秒 / 超皮秒祛斑</div></div><span class="chip">还有 10 天</span></div>
+        <div class="card-body"><p>最近皮肤：轻微泛红，冷敷后缓解，无水疱</p><p class="rose">下次建议 2026.12.11 周五 · 30 天周期</p><p>共 2 张卡</p><p>第 1 张 · 次卡 皮秒祛斑 5 次卡 · 1 次 · 剩 150 天</p><p>第 2 张 · 储值卡 储值卡 · 5000 送 500 · 余额 ¥4,200 · 剩 300 天</p><p class="muted">可做：皮秒 / 超皮秒祛斑</p><div class="card-actions"><button class="btn ghost link-card" data-card="su">卡项明细 →</button></div></div>
+      </div>
+      <div class="card good" id="client-he">
+        <div class="card-top"><div class="avatar">何</div><div><div class="card-name">示例·何女士</div><div class="card-sub">开卡 2026.08.21（首次做项目）· 已操作 4 次 · 上次 小气泡 / 深层清洁</div></div><span class="chip">还有 18 天</span></div>
+        <div class="card-body"><p>最近皮肤：轻微泛红，冷敷后缓解，无水疱</p><p class="rose">下次建议 2026.12.19 周六 · 30 天周期</p><p>第 1 张 · 次卡 小气泡 12 次卡 · 8 次 · 已过期 5 天</p><p class="muted">可做：小气泡 / 深层清洁</p><div class="card-actions"><button class="btn ghost link-card" data-card="he">卡项明细 →</button></div></div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ========== IV 录入本次操作 ========== -->
+<section class="page" id="page-record">
+  <div class="page-head">
+    <div class="page-kicker">Clients · Record</div>
+    <h1 class="page-title">录入本次操作</h1>
+    <div class="page-desc">保存后自动生成护理规则与可复制的注意事项 · 记下当日交流、术前照片与本次收款</div>
+  </div>
+  <div class="subtabs"><button data-sub="clients">顾客档案</button><button data-sub="ledger">卡项台账</button><button class="on" data-sub="record">录入本次操作</button></div>
+
+  <div class="card">
+    <div class="field"><label>选择顾客 <span class="req">*</span></label><select><option>示例·陈女士</option><option>示例·何女士</option><option>示例·林小姐</option><option>示例·苏小姐</option><option>示例·王女士</option><option>示例·周小姐</option></select></div>
+    <div class="field"><label>当日所做项目 <span class="req">*</span></label><select><option>请选择项目</option><option>美塑｜复配中胚调理 · 30天</option><option>速白｜匀亮焕白养护 · 30天</option><option>素颜针｜通透光泽养护 · 30天</option><option>🌸焕颜针｜胶原激活细胞修护 · 30天</option><option>🌸超皮秒 · 45天</option><option>CO₂ 点阵激光 · 90天</option><option>爱马仕光 · 30天</option><option>🌸9D 超面 · 180天</option><option>🌸超声炮 · 180天</option><option>聚拉美（第五代可变焦超声） · 180天</option><option>重睑成形术（双眼皮） · 180天</option><option>眼袋整形术（内切 / 外切） · 180天</option><option>假体隆鼻 / 鼻综合 · 365天</option><option>面部脂肪填充 · 365天</option><option>单部位脱毛（口周 / 腋下）｜柔和净毛养护 · 45天</option><option>光子嫩肤 M22 / IPL · 30天</option><option>黑金超光子（DPL / 精准脉冲光） · 30天</option><option>水光针 · 30天</option><option>皮秒 / 超皮秒祛斑 · 30天</option><option>热玛吉 FLX · 365天</option><option>超声炮 / 聚焦超声 · 180天</option><option>果酸焕肤 / 化学剥脱 · 30天</option><option>微针 / 滚针 · 30天</option><option>点阵激光（剥脱 / 非剥脱） · 90天</option><option>肉毒素（除皱 / 瘦脸） · 180天</option><option>玻尿酸填充 · 365天</option><option>小气泡 / 深层清洁 · 30天</option><option>红蓝光 / 舒敏修复 · 14天</option><option>黄金微射频 / 微针射频 · 90天</option><option>无针水光 / 导入 · 30天</option><option>自定义项目 · 30天</option></select></div>
+    <div class="row"><span class="chip rose">核销卡项</span><span class="chip">不核销（只记项目）</span><button class="btn ghost">＋ 增加一个项目</button><label class="chip"><input type="checkbox"> 首次体验</label></div>
+    <div class="note">一次做了几个项目就加几行，每行可单独核销卡项；顾客有两张年卡时，可让两个项目分别核销不同的卡。同一张卡一次到店只扣 1 次；选「不核销」则只记录项目。首次体验只打标记，开卡日和倒计时照常按第一次做项目算。</div>
+    <div class="card-body"><p>该顾客 <b>1 张卡</b>（1 张可核销）· 每张卡能做什么</p><p>第 1 张 年卡 <b>全年焕肤年卡 · 水光 / 黑金超光子</b> · 不限次 · 剩 280 天 <span class="chip green">无需划扣</span></p><p class="muted">可做：水光针 / 黑金超光子（DPL / 精准脉冲光） / 红蓝光 / 舒敏修复 / 小气泡 / 深层清洁</p><p class="muted">内容：全年不限次：每月可做 1 次水光针或黑金超光子；红蓝光舒敏、小气泡清洁可随时预约。含 2 次术后修复套组，仅限本人使用，不与其他优惠同享。</p></div>
+    <div class="form-grid">
+      <div class="field"><label>操作日期 <span class="req">*</span></label><input type="date" value="2026-12-01"></div>
+      <div class="field"><label>下次周期（天）· 自动生成</label><input type="text" value="30" readonly><div class="hint">按本次所做项目的建议周期自动算出，不用手填；多个项目取最早该回访的那个周期。</div></div>
+    </div>
+  </div>
+
+  <h2 class="section-title">皮肤与备注</h2>
+  <div class="card">
+    <div class="field"><label>术前 / 当前皮肤情况</label><textarea placeholder="记录本次操作前的皮肤状态"></textarea></div>
+    <div class="field"><label>术后皮肤情况 / 反应</label><textarea placeholder="记录操作后的反应"></textarea></div>
+    <div class="field"><label>本次术前照片 <span class="muted">做项目前拍的，自动归到这一次的记录</span></label><div class="upload"><span class="plus">＋</span>拍照 / 选图<br><span class="sm">还没有图片，点上方 ＋ 上传（可一次选多张）</span></div><div class="hint">可一次选多张，支持手机直接拍照；照片自动压缩后存在本机，顾客详情与全部影像里随时能翻出对比。</div></div>
+    <div class="field"><label>备注（配方 / 能量 / 用量等）</label><input type="text"></div>
+  </div>
+
+  <h2 class="section-title">当日交流记录 · 下次铺垫</h2>
+  <div class="card">
+    <div class="field"><label>当日沟通情况</label><textarea placeholder="顾客反馈、在意的问题、生活节点、预算与恢复期顾虑、你当时怎么回应……"></textarea><div class="hint">都写下来，下次跟进前看一眼就能接上话。</div></div>
+    <div class="field"><label>下次铺垫 / 意向项目</label><textarea placeholder="写清楚这次埋了什么点、下次该接哪句话、适合推哪个项目"></textarea><div class="hint">顾客详情里可按时间看完整脉络并一键复制。</div></div>
+  </div>
+
+  <h2 class="section-title">本次收款 · 选填</h2>
+  <div class="card">
+    <div class="form-grid">
+      <div class="field"><label>本次总金额（¥）</label><input type="number" value="0"></div>
+      <div class="field"><label>储值卡抵扣 <span class="muted">选填</span></label><select><option>不用储值卡</option></select></div>
+    </div>
+    <p>实际到账 <b class="money">¥0</b> <span class="muted">总金额 ¥0 · 储值抵扣 ¥0</span></p>
+    <div class="field"><label>收款方式</label><div class="row"><span class="chip rose">微信转账</span><span class="chip">支付宝</span><span class="chip">银行卡</span><span class="chip">现金</span><span class="chip">其他</span></div></div>
+    <div class="field"><label>收款说明</label><input type="text"></div>
+    <div class="field"><label>转款凭证图片</label><div class="upload"><span class="plus">＋</span>传凭证<br><span class="sm">还没有图片，点上方 ＋ 上传</span></div></div>
+    <div class="hint">总金额 − 储值卡抵扣 = 实际到账。储值充值当天已计入收入，抵扣时不再重复计；只有实际到账进收入台账。填了金额、说明或传了图片，保存时自动生成收款流水。</div>
+  </div>
+  <button class="btn rose" style="width:100%;padding:13px">保存并生成护理方案</button>
+  <div class="note">保存后会自动弹出 <b>合并版注意事项</b>（一次多个项目也只需复制一次发给顾客）和 <b>按项目分段的护理规则</b>（自己看）。同时核销对应卡项、按周期刷新下次回访日，并把多个项目一并记入台账的「当日所做项目」。</div>
+  <p class="muted" style="font-size:12px">首次做项目的这一天会自动成为该顾客的 <b>开卡日</b>（体验当天也算；进店时间在顾客档案里单独填，可能与开卡日不同）；操作周期按本次所做项目自动生成。当日沟通情况可在顾客详情里回看、补记，并按时间顺序看完整铺垫脉络。本次上传的术前照片会归到这条操作记录下，之后还能补记后期反馈；填了总金额或转款凭证，会自动生成一笔收款流水。</p>
+</section>
+
+<!-- ========== V 财务 ========== -->
+<section class="page" id="page-finance">
+  <div class="page-head">
+    <div class="page-kicker">My · Finance</div>
+    <h1 class="page-title">我的</h1>
+    <div class="page-desc">财务 · 客户营销规则 · 数据，一处汇总</div>
+  </div>
+  <div class="subtabs"><button class="on" data-mine="finance">财务</button><button data-mine="rules">客户营销规则</button><button data-mine="data">数据与备份</button></div>
+  <h2 class="section-title">收款与划扣 <span class="count">收款 · 划扣 · 收入</span></h2>
+  <div class="tabs"><button class="on">收款</button><button data-goto="revenue">收入台账</button><button data-goto="ledger">卡项台账在顾客页 →</button></div>
+  <div class="stats">
+    <div class="stat"><div class="k">累计收款</div><div class="v">¥32,880</div></div>
+    <div class="stat"><div class="k">本月收款</div><div class="v">¥1,280</div></div>
+    <div class="stat hot"><div class="k">未划扣次数</div><div class="v">23<small>次</small></div></div>
+    <div class="stat"><div class="k">凭证 / 影像</div><div class="v">0<small>张</small></div></div>
+  </div>
+  <div class="row" style="margin:14px 0"><button class="btn primary">＋ 记一笔收款</button><button class="btn ghost" data-goto="revenue">收入台账 →</button><button class="btn">导出收款 CSV</button><button class="btn ghost">全部影像</button></div>
+  <div class="tabs"><button class="on">全部</button><button>本月</button><button>购卡</button><button>单次消费</button><button>待确认</button><button>有凭证</button></div>
+
+  <h2 class="section-title">收款流水 <span class="count">5 笔 · 合计 ¥32,880</span></h2>
+  <div class="card"><div class="card-top"><div><div class="card-name" style="font-size:15px">示例·陈女士 <span class="chip">其他收款</span></div><div class="card-sub">2026.12.01 · 微信 · 精华产品定金</div></div><div class="right"><div class="money">¥2,000</div><span class="chip gold">待确认</span></div></div><div class="card-body muted">待核对到账，暂不计入收入</div><div class="card-actions"><button class="btn ghost">编辑 / 加凭证</button><button class="btn ghost">删除</button></div></div>
+  <div class="card"><div class="card-top"><div><div class="card-name" style="font-size:15px">示例·林小姐 <span class="chip">单次消费</span></div><div class="card-sub">2026.12.01 · 支付宝 · 单次小气泡清洁 + 修复</div></div><div class="right"><div class="money">¥1,280</div><span class="chip green">已到账</span></div></div><div class="card-body muted">临时加做，未走卡项</div><div class="card-actions"><button class="btn ghost">编辑 / 加凭证</button><button class="btn ghost">删除</button></div></div>
+  <div class="card"><div class="card-top"><div><div class="card-name" style="font-size:15px">示例·苏小姐 <span class="chip">购卡</span></div><div class="card-sub">2026.10.02 · 微信 · 储值卡充值 · 5000 送 500 · 卡项：储值卡 · 5000 送 500</div></div><div class="right"><div class="money">¥5,000</div><span class="chip green">已到账</span></div></div><div class="card-body muted">储值充值 5000，消费从余额扣</div><div class="card-actions"><button class="btn ghost">编辑 / 加凭证</button><button class="btn ghost">删除</button></div></div>
+  <div class="card"><div class="card-top"><div><div class="card-name" style="font-size:15px">示例·陈女士 <span class="chip">购卡</span></div><div class="card-sub">2026.05.05 · 微信 · 全年焕肤年卡 · 卡项：全年焕肤年卡 · 水光 / 黑金超光子</div></div><div class="right"><div class="money">¥19,800</div><span class="chip green">已到账</span></div></div><div class="card-body muted">分两笔：定金 5000 + 尾款 14800</div><div class="card-actions"><button class="btn ghost">编辑 / 加凭证</button><button class="btn ghost">删除</button></div></div>
+  <div class="card"><div class="card-top"><div><div class="card-name" style="font-size:15px">示例·林小姐 <span class="chip">购卡</span></div><div class="card-sub">2026.04.05 · 微信 · 光子嫩肤 10 次卡 · 卡项：光子嫩肤 10 次卡</div></div><div class="right"><div class="money">¥6,800</div><span class="chip green">已到账</span></div></div><div class="card-body muted">老客续卡</div><div class="card-actions"><button class="btn ghost">编辑 / 加凭证</button><button class="btn ghost">删除</button></div></div>
+
+  <h2 class="section-title">单次消费 <span class="count">1 笔</span></h2>
+  <div class="card"><div class="card-name" style="font-size:15px">示例·林小姐 <span class="chip">单次消费</span><span class="chip">未划扣卡项</span></div><div class="card-sub">2026.12.01 · 支付宝 · 单次小气泡清洁 + 修复</div><div class="card-body"><span class="money">¥1,280</span></div></div>
+  <div class="note">收款与图片仅保存在本机浏览器，不上传服务器。「未划扣次数」＝卡项总次数 − 已核销次数；每次操作核销哪张卡、哪一天，点「看划扣明细」逐笔可查。换设备前请在「设置」导出完整备份。</div>
+</section>
+
+<!-- ========== VI 收入台账 ========== -->
+<section class="page" id="page-revenue">
+  <div class="page-head">
+    <div class="page-kicker">My · Revenue</div>
+    <h1 class="page-title">我的</h1>
+    <div class="page-desc">财务 · 收入台账：实收统计 · 按月 / 按顾客 / 按方式</div>
+  </div>
+  <div class="subtabs"><button class="on" data-mine="finance">财务</button><button data-mine="rules">客户营销规则</button><button data-mine="data">数据与备份</button></div>
+  <h2 class="section-title">收入台账 <span class="count">随时导出对账</span></h2>
+  <div class="tabs"><button data-goto="finance">收款</button><button data-goto="ledger">卡项台账在顾客页 →</button><button class="on">收入台账</button></div>
+  <div class="tabs"><button>本月</button><button>近 3 个月</button><button class="on">本年</button><button>全部</button></div>
+  <div class="card"><div class="k muted">实收合计</div><div class="money big">¥32,880</div><div class="card-body"><p>统计范围 <b>本年</b> · 已到账 <b>4</b> 笔</p><p class="muted">另有 <b>1 笔待确认</b> 共 ¥2,000，暂不计入实收；核对到账后到「财务 → 编辑收款」改成「已到账」即可。</p><p class="muted">收入按实际收到的钱统计。</p></div></div>
+  <div class="row" style="margin:14px 0"><button class="btn">导出收入台账 CSV</button><button class="btn primary">＋ 记一笔收款</button><button class="btn ghost">统计口径说明</button></div>
+
+  <h2 class="section-title">按月汇总 <span class="count">4 个月 · 4 笔</span></h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>月份</th><th>笔数</th><th>实收</th><th>购卡</th><th>单次</th><th>其他</th></tr></thead>
+    <tbody>
+      <tr><td>2026 年 12 月</td><td>1</td><td>¥1,280</td><td>¥0</td><td>¥1,280</td><td>¥0</td></tr>
+      <tr><td>2026 年 10 月</td><td>1</td><td>¥5,000</td><td>¥5,000</td><td>¥0</td><td>¥0</td></tr>
+      <tr><td>2026 年 5 月</td><td>1</td><td>¥19,800</td><td>¥19,800</td><td>¥0</td><td>¥0</td></tr>
+      <tr><td>2026 年 4 月</td><td>1</td><td>¥6,800</td><td>¥6,800</td><td>¥0</td><td>¥0</td></tr>
+      <tr><td><b>合计</b></td><td>4</td><td><b>¥32,880</b></td><td>¥31,600</td><td>¥1,280</td><td>¥0</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 class="section-title">收入构成 <span class="count">谁付的 · 怎么付的 · 买的什么</span></h2>
+  <h3 class="section-title" style="font-size:14px">按顾客 <span class="count">3 位</span></h3>
+  <div class="card">
+    <div class="bar-row"><span class="name">示例·陈女士</span><span class="bar"><i style="width:60%"></i></span><span class="val">¥19,800</span></div>
+    <div class="muted" style="font-size:11px;padding-left:120px;margin-top:-6px">1 笔 · 占 60%</div>
+    <div class="bar-row"><span class="name">示例·林小姐</span><span class="bar"><i style="width:25%"></i></span><span class="val">¥8,080</span></div>
+    <div class="muted" style="font-size:11px;padding-left:120px;margin-top:-6px">2 笔 · 占 25%</div>
+    <div class="bar-row"><span class="name">示例·苏小姐</span><span class="bar"><i style="width:15%"></i></span><span class="val">¥5,000</span></div>
+    <div class="muted" style="font-size:11px;padding-left:120px;margin-top:-6px">1 笔 · 占 15%</div>
+  </div>
+  <h3 class="section-title" style="font-size:14px">按收款方式 <span class="count">2 种</span></h3>
+  <div class="card">
+    <div class="bar-row"><span class="name">微信</span><span class="bar"><i style="width:96%"></i></span><span class="val">¥31,600</span></div>
+    <div class="muted" style="font-size:11px;padding-left:120px;margin-top:-6px">3 笔 · 占 96%</div>
+    <div class="bar-row"><span class="name">支付宝</span><span class="bar"><i style="width:4%"></i></span><span class="val">¥1,280</span></div>
+    <div class="muted" style="font-size:11px;padding-left:120px;margin-top:-6px">1 笔 · 占 4%</div>
+  </div>
+  <h3 class="section-title" style="font-size:14px">按款项类型 <span class="count">2 类</span></h3>
+  <div class="card">
+    <div class="bar-row"><span class="name">购卡</span><span class="bar"><i style="width:96%"></i></span><span class="val">¥31,600</span></div>
+    <div class="muted" style="font-size:11px;padding-left:120px;margin-top:-6px">3 笔 · 占 96%</div>
+    <div class="bar-row"><span class="name">单次消费</span><span class="bar"><i style="width:4%"></i></span><span class="val">¥1,280</span></div>
+    <div class="muted" style="font-size:11px;padding-left:120px;margin-top:-6px">1 笔 · 占 4%</div>
+  </div>
+
+  <h2 class="section-title">逐笔明细 <span class="count">5 笔（含待确认）</span></h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>日期</th><th>顾客</th><th>说明</th><th>类型</th><th>实收</th><th>方式</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td>2026.12.01</td><td>示例·陈女士</td><td>精华产品定金</td><td>其他收款</td><td>¥2,000</td><td>微信</td><td><span class="chip gold">待确认</span></td></tr>
+      <tr><td>2026.12.01</td><td>示例·林小姐</td><td>单次小气泡清洁 + 修复</td><td>单次消费</td><td>¥1,280</td><td>支付宝</td><td><span class="chip green">已到账</span></td></tr>
+      <tr><td>2026.10.02</td><td>示例·苏小姐</td><td>储值卡充值 · 5000 送 500</td><td>购卡</td><td>¥5,000</td><td>微信</td><td><span class="chip green">已到账</span></td></tr>
+      <tr><td>2026.05.05</td><td>示例·陈女士</td><td>全年焕肤年卡</td><td>购卡</td><td>¥19,800</td><td>微信</td><td><span class="chip green">已到账</span></td></tr>
+      <tr><td>2026.04.05</td><td>示例·林小姐</td><td>光子嫩肤 10 次卡</td><td>购卡</td><td>¥6,800</td><td>微信</td><td><span class="chip green">已到账</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">实收＝实际到账的钱。「待确认」的款项单独列出、不计入实收合计。购卡款在收款当天全额计入实收，不按划扣次数分摊；未划扣次数请到「财务」页查看。</div>
+</section>
+
+<!-- ========== VII 项目护理库 ========== -->
+<section class="page" id="page-library">
+  <div class="page-head">
+    <div class="page-kicker">Library</div>
+    <h1 class="page-title">项目护理库</h1>
+    <div class="page-desc">4 大类 · 10 个主营项目（含 4 个 🌸优先选）＋ 通用备用模板；可新增、可修改、可删除、可恢复</div>
+  </div>
+  <div class="row" style="margin:0 0 14px"><button class="btn primary">＋ 新增项目</button><button class="btn">恢复已删除项目（0）</button></div>
+  <div class="tabs"><button class="on">主营项目</button><button>🌸 优先选</button><button>中胚润养类</button><button>肤质光电类</button><button>轮廓抗衰光电类</button><button>手术类</button><button>附加福利</button><button>通用备用项目</button><button>全部</button></div>
+
+  <h2 class="section-title">中胚润养类 <span class="count">4 项 · 营养灌注赛道 · 4 项</span></h2>
+  <div class="card"><div class="lib-item"><div class="lib-mark">中</div><div style="flex:1"><div class="card-name" style="font-size:15px">美塑｜复配中胚调理</div><div class="lib-foot">中胚 · 建议周期 30 天</div><div class="lib-desc">定制复配中胚养护，主打肤质维稳，改善粗糙、闭口、屏障不稳定，适合肤质反复容易出问题的皮肤。配方按当月皮肤状态调整，不是标准化固定配方。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+  <div class="card"><div class="lib-item"><div class="lib-mark">中</div><div style="flex:1"><div class="card-name" style="font-size:15px">速白｜匀亮焕白养护</div><div class="lib-foot">中胚 · 建议周期 30 天</div><div class="lib-desc">提亮型营养灌注，改善黄气、晒后暗沉、肤色斑驳，适合容易返黑、脸发黄发灰的顾客。院线专供焕白营养制剂，院内配套导入方案，不单独售卖单品。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+  <div class="card"><div class="lib-item"><div class="lib-mark">中</div><div style="flex:1"><div class="card-name" style="font-size:15px">素颜针｜通透光泽养护 <span class="chip rose">🌸 优先选</span></div><div class="lib-foot">中胚 · 建议周期 30 天</div><div class="lib-desc">🌸优先选 · 润透型营养灌注，主打素颜柔光感，改善干燥干瘪、缺少光泽，干皮、熟龄肌想要底妆服帖优先选。含牡丹肽活性成分的院线润养制剂，侧重长效保湿提亮。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+  <div class="card"><div class="lib-item"><div class="lib-mark">中</div><div style="flex:1"><div class="card-name" style="font-size:15px">焕颜针｜胶原激活细胞修护 <span class="chip gold">🚩 主推</span><span class="chip rose">🌸 优先选</span></div><div class="lib-foot">中胚 · 建议周期 30 天</div><div class="lib-desc">🚩🌸优先选 · 胶原激活修护型中胚灌注，改善软组织干瘪、浅纹路，侧重嘭润修护，适合胶原流失、有轻微垮感的熟龄肌。属于中胚营养养护，和基础水光配方方向不一样，重点是激活胶原修护，不是单纯补水。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+
+  <h2 class="section-title">肤质光电类 <span class="count">3 项 · 细腻肤色肌理赛道 · 3 项</span></h2>
+  <div class="card"><div class="lib-item"><div class="lib-mark">激</div><div style="flex:1"><div class="card-name" style="font-size:15px">超皮秒</div><div class="lib-foot">激光 · 建议周期 45 天</div><div class="lib-desc">定位｜光影净肤管理。浅层色素、表层暗沉管理，细腻肤质、淡化表层色沉、提亮匀肤，适合肤色不干净、有浅层色素印记的顾客；也是色素管理方向应用较广的仪器。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+  <div class="card"><div class="lib-item"><div class="lib-mark">激</div><div style="flex:1"><div class="card-name" style="font-size:15px">CO₂ 点阵激光</div><div class="lib-foot">激光 · 建议周期 90 天</div><div class="lib-desc">定位｜肌理重塑管理。针对皮肤肌理凹凸、陈旧印记，平滑肤质纹理、修护凹凸感，适合在意皮肤坑印、粗糙肌理的客户。属医疗级治疗项目，对肤质改善幅度大，须按医嘱确定操作频次。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+  <div class="card"><div class="lib-item"><div class="lib-mark">光</div><div style="flex:1"><div class="card-name" style="font-size:15px">爱马仕光 <span class="chip gold">🚩 主推</span><span class="chip rose">🌸 优先选</span></div><div class="lib-foot">光电 · 建议周期 30 天</div><div class="lib-desc">🚩🌸优先选 · 定位｜多维全层嫩肤。多模式复合嫩肤，改善泛红、提亮均匀肤色，兼顾细腻与维稳，体感柔和、综合性强；不知道选什么的时候可作为百搭基础养护款，四季都合适。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+
+  <h2 class="section-title">轮廓抗衰光电类 <span class="count">3 项 · 提拉抗衰赛道（先按松弛程度三选一） · 3 项</span></h2>
+  <div class="card"><div class="lib-item"><div class="lib-mark">抗</div><div style="flex:1"><div class="card-name" style="font-size:15px">9D 超面 <span class="chip gold">🚩 主推</span><span class="chip rose">🌸 优先选</span></div><div class="lib-foot">抗衰 · 建议周期 180 天</div><div class="lib-desc">🚩🌸优先选 · 柔和款软组织复位收紧，体感舒适，适合怕疼、初次做抗衰、松弛程度偏轻的顾客。同赛道紧致养护体系，院内专属操作参数，适配亚洲人的松弛肤质。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+  <div class="card"><div class="lib-item"><div class="lib-mark">抗</div><div style="flex:1"><div class="card-name" style="font-size:15px">超声炮</div><div class="lib-foot">抗衰 · 建议周期 180 天</div><div class="lib-desc">定位｜深层紧致抗衰。针对下颌线模糊、软组织明显松垮，适合松弛感重、想要更强紧致感的顾客。与 9D 超面同赛道，按松弛程度二选一。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+  <div class="card"><div class="lib-item"><div class="lib-mark">抗</div><div style="flex:1"><div class="card-name" style="font-size:15px">聚拉美（第五代可变焦超声） <span class="chip gold">🚩 主推</span></div><div class="lib-foot">抗衰 · 建议周期 180 天</div><div class="lib-desc">定位｜第五代可变焦超声，0.5mm 精细分层，6D 精准抗衰。一个治疗头覆盖 2.0–4.5mm 多深度，体感偏舒适，适合怕痛、想做全脸＋颈部精细抗衰的顾客。与 9D 超面、超声炮同赛道，按松弛程度与预算三选一。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+
+  <h2 class="section-title">手术类 <span class="count">4 项 · 手术项目（以医生医嘱为准） · 4 项</span></h2>
+  <div class="card"><div class="lib-item"><div class="lib-mark">手</div><div style="flex:1"><div class="card-name" style="font-size:15px">重睑成形术（双眼皮）</div><div class="lib-foot">手术 · 建议周期 180 天</div><div class="lib-desc">模板示例 · 切开 / 埋线重睑。护理以主刀医生医嘱为准，这里用来记录顾客沟通与回访节奏。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+  <div class="card"><div class="lib-item"><div class="lib-mark">手</div><div style="flex:1"><div class="card-name" style="font-size:15px">眼袋整形术（内切 / 外切）</div><div class="lib-foot">手术 · 建议周期 180 天</div><div class="lib-desc">模板示例 · 内切 / 外切眼袋。护理以主刀医生医嘱为准，用来记录沟通与回访节奏。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+  <div class="card"><div class="lib-item"><div class="lib-mark">手</div><div style="flex:1"><div class="card-name" style="font-size:15px">假体隆鼻 / 鼻综合</div><div class="lib-foot">手术 · 建议周期 365 天</div><div class="lib-desc">模板示例 · 假体隆鼻 / 鼻综合。护理以主刀医生医嘱为准，用来记录沟通与回访节奏。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+  <div class="card"><div class="lib-item"><div class="lib-mark">手</div><div style="flex:1"><div class="card-name" style="font-size:15px">面部脂肪填充</div><div class="lib-foot">手术 · 建议周期 365 天</div><div class="lib-desc">模板示例 · 面部脂肪填充。护理以主刀医生医嘱为准，用来记录沟通与回访节奏。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+
+  <h2 class="section-title">附加福利 <span class="count">1 项 · 可忽略 · 1 项</span></h2>
+  <div class="card"><div class="lib-item"><div class="lib-mark">福</div><div style="flex:1"><div class="card-name" style="font-size:15px">单部位脱毛（口周 / 腋下）｜柔和净毛养护</div><div class="lib-foot">福利 · 建议周期 45 天</div><div class="lib-desc">附加福利项，可忽略。口周或腋下单部位柔和净毛养护，常作为卡项赠礼或搭配项目，一般不单独计入主疗程。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+  <div class="lib-backup" id="libBackup">
+    <h2 class="section-title">通用备用项目 <span class="count">原内置模板 · 4 项</span></h2>
+    <div class="card"><div class="lib-item"><div class="lib-mark">备</div><div style="flex:1"><div class="card-name" style="font-size:15px">自定义项目</div><div class="lib-foot">通用 · 建议周期 30 天</div><div class="lib-desc">备用模板，可按门店实际项目自行填写名称、周期与说明，用于录入时临时新增项目。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+    <div class="card"><div class="lib-item"><div class="lib-mark">备</div><div style="flex:1"><div class="card-name" style="font-size:15px">无针水光 / 导入</div><div class="lib-foot">通用 · 建议周期 30 天</div><div class="lib-desc">通用备用模板，用于记录无针导入类养护项目，周期与护理要点可在编辑中调整。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+    <div class="card"><div class="lib-item"><div class="lib-mark">备</div><div style="flex:1"><div class="card-name" style="font-size:15px">微针 / 滚针</div><div class="lib-foot">通用 · 建议周期 30 天</div><div class="lib-desc">通用备用模板，用于记录微针类操作，护理以操作医师医嘱与产品说明为准。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+    <div class="card"><div class="lib-item"><div class="lib-mark">备</div><div style="flex:1"><div class="card-name" style="font-size:15px">点阵激光（剥脱 / 非剥脱）</div><div class="lib-foot">通用 · 建议周期 90 天</div><div class="lib-desc">通用备用模板，覆盖剥脱与非剥脱点阵激光，按医嘱确定操作频次与护理方案。</div><div class="lib-actions"><button class="btn">查看规则</button><button class="btn">编辑</button><button class="btn danger">删除</button></div></div></div></div>
+  </div>
+
+  <div class="note">🌸优先选＝主推款，🚩主推＝重点标记；默认只显示你的主营项目，点「通用备用项目」可查看原内置模板。不需要的项目点卡片上的「删除」即可移除，历史操作记录与当次护理方案会完整保留；删错了点顶部「恢复已删除项目」找回。自定义项目删除后无法恢复，需重新新增。内容为常规护理参考，具体以操作医师医嘱与产品说明书为准。</div>
+</section>
+
+<!-- ========== VIII 设置与数据 ========== -->
+<section class="page" id="page-settings">
+  <div class="page-head">
+    <div class="page-kicker">My · Rules</div>
+    <h1 class="page-title">我的</h1>
+    <div class="page-desc">客户营销规则 · 提醒设置 · 话术署名 · 数据备份</div>
+  </div>
+  <div class="subtabs"><button data-mine="finance">财务</button><button class="on" data-mine="rules">客户营销规则</button><button data-mine="data">数据与备份</button></div>
+  <h2 class="section-title">客户营销规则 <span class="count">原有设置项归类展示，规则不变</span></h2>
+
+  <div class="set-block">
+    <h3>装到手机桌面</h3>
+    <p><b>iPhone：</b>用 Safari 打开本链接 → 点底部分享按钮 → 「添加到主屏幕」。</p>
+    <p><b>安卓：</b>用 Chrome 打开 → 右上角菜单 → 「安装应用 / 添加到主屏幕」。</p>
+    <p>之后从桌面图标打开，全屏运行、离线也能看，和 App 一样。</p>
+    <p class="muted">若浏览器支持，会出现「立即安装到桌面」按钮；也可按上方说明手动添加。</p>
+  </div>
+
+  <div class="set-block">
+    <h3>提醒设置</h3>
+    <div class="form-grid">
+      <div class="field"><label>默认周期（天）</label><input type="number" value="30"></div>
+      <div class="field"><label>提前提醒（天）</label><input type="number" value="5"></div>
+    </div>
+    <button class="btn primary">保存设置</button>
+    <p class="muted" style="font-size:12px">提前提醒天数对所有顾客立即生效。默认周期只在项目没填建议周期时兜底；录入时的周期按本次项目自动算，已保存的记录保留当时的周期。</p>
+  </div>
+
+  <div class="set-block">
+    <h3>微信话术署名</h3>
+    <div class="form-grid">
+      <div class="field"><label>门店 / 工作室名称</label><input type="text" placeholder="选填"></div>
+      <div class="field"><label>你的称呼</label><input type="text" placeholder="选填"></div>
+    </div>
+    <button class="btn primary">保存署名</button>
+    <p class="muted" style="font-size:12px">填了之后，跟进雷达生成的邀约 / 续卡 / 回访话术末尾会自动带上落款；不填就不加，方便你直接复制发微信。上面的「保存设置」也会一起保存。</p>
+  </div>
+
+  <div class="set-block">
+    <h3>程序版本</h3>
+    <p>当前版本 <b>v27</b>。功能看起来还是旧的？点「检查更新 / 强制刷新」重新拉取最新版。</p>
+    <p class="muted">刷新只更新程序，<b>不会清除顾客资料</b>；资料仍存在本机浏览器里，换入口打开才会看到不同数据。</p>
+    <button class="btn">检查更新 / 强制刷新</button>
+  </div>
+
+  <div class="set-block" id="data-backup">
+    <h3>数据备份</h3>
+    <p>数据保存在<b>当前设备浏览器</b>里，不上传服务器。换手机、清缓存或换浏览器不会自动同步，请定期导出备份。</p>
+    <p class="muted">导出的备份<b>已包含全部转款凭证与术前照片</b>（图片存在独立影像库，不占档案空间），导入后照片会一并还原；图片较多时文件会稍大，属正常现象。</p>
+    <p class="muted">上次备份：<b>尚未导出过</b> · 当前为示例数据，无需备份</p>
+    <div class="row"><button class="btn primary">导出备份文件</button><button class="btn">导入备份</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn danger">载入示例顾客</button><button class="btn danger">清空全部数据</button></div>
+  </div>
+
+  <div class="set-block">
+    <h3>关于提醒</h3>
+    <p>网页不能保证在后台自动弹出系统通知（尤其 iOS）。现在的工作方式：</p>
+    <ol><li>每次打开工作台，会自动弹出「今日回访提醒」（每天一次，列出所有该联系的顾客）；</li><li>首页顶部与「跟进雷达」随时显示待回访名单，锁屏外也不会漏；</li><li>想要锁屏闹钟式提醒，在「顾客」页点 <b>导出回访日历</b>，.ics 导入手机日历后，会在建议到店日<b>前 5 天</b>的上午 9 点准时提醒。</li></ol>
+    <p class="muted">提醒一律从「上次做完项目那天」开始推算；买卡但还没做项目的顾客不会倒计时，等做完第一次自动进入节奏。</p>
+  </div>
+</section>
+
+<div class="footer-note">ROSE ATELIER · 顾客档案室　v27</div>
+</main>
+
+<nav class="nav" id="nav">
+  <button class="on" data-page="overview"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>总览</span><span class="badge">4</span></button>
+  <button data-page="clients"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.7-5.2 5.5-5.2s4.9 1.8 5.5 5.2"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1"/><path d="M17.2 14.9c2 .6 3.2 2.3 3.6 5.1"/></svg></span><span>顾客</span></button>
+  <button data-page="library"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg></span><span>项目库</span></button>
+  <button data-page="mine"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-4 3.6-6 7.5-6s6.7 2 7.5 6"/><circle cx="18.5" cy="6.5" r="2.5"/></svg></span><span>我的</span></button>
+</nav>
+</div>
+
+<button class="back-top" id="backTop">↑ 回到待跟进</button>
+<button class="fab" id="fab" title="快速录入"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+
+<div class="overlay on" id="overlay">
+  <div class="sheet">
+    <div class="sheet-head"><h2>今日回访提醒</h2><button id="closeModal" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-desc">2026.12.01 周二 · 4 位顾客进入提醒窗口</div>
+    <div class="sheet-dark">
+      <div class="t">该联系她们了</div>
+      <div class="d">提醒按「上次做完项目 + 周期 − 提前天数」计算；买卡还没做项目的顾客不会出现在这里</div>
+      <div class="num">4</div>
+      <div class="li"><span>示例·周小姐</span><b>已逾期 5 天 · 建议 2026.11.26</b></div>
+      <div class="li"><span>示例·王女士</span><b>已逾期 1 天 · 建议 2026.11.30</b></div>
+      <div class="li"><span>示例·林小姐</span><b>还有 3 天 · 建议 2026.12.04</b></div>
+      <div class="li"><span>示例·陈女士</span><b>还有 5 天 · 建议 2026.12.06</b></div>
+    </div>
+    <button class="btn primary" id="goHandle">今天知道了，去处理</button>
+  </div>
+</div>
+
+<div class="overlay lib-overlay" id="libOverlay">
+  <div class="sheet lib-sheet">
+    <div class="sheet-head"><h2 id="libModalTitle">项目详情</h2><button id="libModalClose" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="libModalBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var pages = ['overview','ledger','clients','record','finance','revenue','library','settings'];
+  var navMap = {overview:'overview',clients:'clients',record:'clients',ledger:'clients',library:'library',finance:'mine',revenue:'mine',settings:'mine',mine:'mine'};
+  var pageNames = {overview:'总览',clients:'顾客',record:'录入本次操作',ledger:'卡项台账',library:'项目库',finance:'我的',revenue:'收入台账',settings:'客户营销规则'};
+  var pageHistory = [];
+  var currentPage = 'overview';
+  function updateBackBar(){
+    var bar = document.getElementById('backBar');
+    if(!bar) return;
+    if(!pageHistory.length){ bar.classList.remove('on'); return; }
+    var prev = pageHistory[pageHistory.length-1];
+    var lab = document.getElementById('backLabel');
+    if(lab) lab.textContent = '返回 ' + (pageNames[prev] || '上一页');
+    bar.classList.add('on');
+  }
+  function pushHistory(){
+    try{ window.history.pushState({appPage:currentPage}, ''); }catch(e){}
+  }
+  function show(id, opts){
+    if(id === 'mine') id = 'finance';
+    if(pages.indexOf(id) < 0) return;
+    opts = opts || {};
+    if(!opts.back){
+      if(id !== currentPage){ pageHistory.push(currentPage); currentPage = id; pushHistory(); }
+    } else {
+      currentPage = id;
+    }
+    pages.forEach(function(p){
+      var el = document.getElementById('page-' + p);
+      if(el) el.classList.toggle('on', p === id);
+    });
+    document.querySelectorAll('#nav button').forEach(function(b){
+      b.classList.toggle('on', b.dataset.page === navMap[id]);
+    });
+    document.querySelectorAll('[data-sub]').forEach(function(b){
+      b.classList.toggle('on', b.dataset.sub === id);
+    });
+    document.querySelectorAll('[data-mine]').forEach(function(b){
+      b.classList.toggle('on', b.dataset.mine === (id === 'settings' ? 'rules' : 'finance'));
+    });
+    var bt = document.getElementById('backTop'); if(bt) bt.classList.remove('on');
+    updateBackBar();
+    window.scrollTo(0,0);
+  }
+  var backBtn = document.getElementById('backBtn');
+  if(backBtn) backBtn.addEventListener('click', function(){
+    if(!pageHistory.length) return;
+    var prev = pageHistory.pop();
+    show(prev, {back:true});
+  });
+  window.addEventListener('popstate', function(){
+    if(pageHistory.length){
+      var prev = pageHistory.pop();
+      show(prev, {back:true});
+    }
+  });
+  try{ window.history.replaceState({appPage:currentPage}, ''); }catch(e){}
+  document.querySelectorAll('#nav button').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.page); });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.goto); });
+  });
+  document.querySelectorAll('[data-sub]').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.sub); });
+  });
+  document.querySelectorAll('[data-mine]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.dataset.mine;
+      if(t === 'data'){
+        show('settings');
+        setTimeout(function(){ var el = document.getElementById('data-backup'); if(el) el.scrollIntoView({block:'start'}); },0);
+      } else if(t === 'rules'){ show('settings'); }
+      else { show('finance'); }
+    });
+  });
+  document.getElementById('fab').addEventListener('click', function(){ show('record'); });
+  document.querySelectorAll('.follow-row[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var el = document.querySelector(a.getAttribute('href'));
+      if (!el) return;
+      e.preventDefault();
+      var box = el.closest('details'); if (box) box.open = true;
+      var bt = document.getElementById('backTop');
+      if(bt){ bt.textContent = '↑ 回到待跟进'; delete bt.dataset.mode; bt.classList.add('on'); }
+      setTimeout(function(){ el.scrollIntoView({block:'center', behavior:'smooth'}); }, 0);
+    });
+  });
+  var backTopBtn = document.getElementById('backTop');
+  if(backTopBtn) backTopBtn.addEventListener('click', function(){
+    var mode = backTopBtn.dataset.mode;
+    backTopBtn.classList.remove('on');
+    delete backTopBtn.dataset.mode;
+    backTopBtn.textContent = '↑ 回到待跟进';
+    if(mode === 'ledger'){ show('ledger'); return; }
+    if(mode === 'clients'){ show('clients'); return; }
+    var panel = document.querySelector('#page-clients .follow-panel');
+    if(panel) panel.scrollIntoView({block:'start', behavior:'smooth'});
+    else window.scrollTo(0,0);
+  });
+  function gotoClient(key){
+    var target = document.getElementById('client-' + key);
+    show('clients');
+    var bt = document.getElementById('backTop');
+    if(bt){ bt.textContent = '← 回到卡项台账'; bt.dataset.mode = 'ledger'; bt.classList.add('on'); }
+    setTimeout(function(){
+      var box = target && target.closest('details'); if(box) box.open = true;
+      if(target) target.scrollIntoView({block:'center', behavior:'smooth'});
+    }, 0);
+  }
+  document.querySelectorAll('[data-cust]').forEach(function(el){
+    el.addEventListener('click', function(){ gotoClient(el.getAttribute('data-cust')); });
+  });
+  document.querySelectorAll('[data-card]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var key = el.getAttribute('data-card');
+      show('ledger');
+      var bt = document.getElementById('backTop');
+      if(bt){ bt.textContent = '← 回到顾客档案'; bt.dataset.mode = 'clients'; bt.classList.add('on'); }
+      setTimeout(function(){
+        var wrap = document.getElementById('ledger-row-' + key);
+        var card = document.getElementById('ledger-card-' + key);
+        if(wrap){ wrap.open = true; wrap.scrollIntoView({block:'center', behavior:'smooth'}); }
+        if(card){ card.classList.add('flash'); setTimeout(function(){ card.classList.remove('flash'); }, 1700); }
+      }, 0);
+    });
+  });
+  var overlay = document.getElementById('overlay');
+  document.getElementById('closeModal').addEventListener('click', function(){ overlay.classList.remove('on'); });
+  document.getElementById('goHandle').addEventListener('click', function(){ overlay.classList.remove('on'); show('overview'); });
+  overlay.addEventListener('click', function(e){ if(e.target === overlay) overlay.classList.remove('on'); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') overlay.classList.remove('on'); });
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      if(b.dataset.goto || b.dataset.mine || b.dataset.sub) return;
+      var group = b.parentNode;
+      group.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var label = b.textContent.trim();
+      var gid = group.parentNode ? group.parentNode.id : '';
+      if(gid === 'page-library') filterLib(label);
+      if(gid === 'page-finance'){
+        if(label === '收款' || label === '划扣') financeView(label);
+        if(['全部','本月','购卡','单次消费','待确认','有凭证'].indexOf(label) >= 0) filterFinance(label);
+      }
+      if(gid === 'page-revenue' && ['本月','近 3 个月','本年','全部'].indexOf(label) >= 0) filterRevenue(label);
+    });
+  });
+
+  var libPage = document.getElementById('page-library');
+  var libCards = Array.prototype.slice.call(libPage.querySelectorAll('.card')).filter(function(c){ return !!c.querySelector('.lib-item'); });
+  libCards.forEach(function(c){
+    var head = null, prev = c.previousElementSibling;
+    while(prev){ if(prev.tagName === 'H2'){ head = prev; break; } prev = prev.previousElementSibling; }
+    if(!head && c.parentNode.id === 'libBackup') head = c.parentNode.querySelector('h2');
+    c._head = head;
+    var t = head ? head.textContent : '';
+    c._cat = t.indexOf('中胚') >= 0 ? '中胚润养类' : t.indexOf('肤质光电') >= 0 ? '肤质光电类' : t.indexOf('轮廓抗衰') >= 0 ? '轮廓抗衰光电类' : t.indexOf('手术') >= 0 ? '手术类' : t.indexOf('附加福利') >= 0 ? '附加福利' : t.indexOf('备用') >= 0 ? 'backup' : 'other';
+    c._priority = !!c.querySelector('.chip.rose');
+  });
+  function filterLib(name){
+    var backup = document.getElementById('libBackup');
+    var showBackup = name === '通用备用项目' || name === '全部';
+    libCards.forEach(function(c){
+      var ok = name === '全部' ? true : name === '通用备用项目' ? c._cat === 'backup' : name === '主营项目' ? c._cat !== 'backup' : name === '🌸 优先选' ? (c._priority && c._cat !== 'backup') : c._cat === name;
+      c.style.display = ok ? '' : 'none';
+      if(c._head) c._head.style.display = ok ? '' : 'none';
+    });
+    if(backup){ backup.classList.toggle('show', showBackup); backup.style.display = showBackup ? '' : 'none'; }
+  }
+  var libOverlay = document.getElementById('libOverlay');
+  var libBody = document.getElementById('libModalBody');
+  var libTitle = document.getElementById('libModalTitle');
+  function openLib(title, html){ libTitle.textContent = title; libBody.innerHTML = html; libOverlay.classList.add('on'); }
+  function closeLib(){ libOverlay.classList.remove('on'); }
+  function libInfo(card){
+    var ne = card.querySelector('.card-name');
+    var name = ne ? (ne.firstChild ? ne.firstChild.textContent.trim() : ne.textContent.trim()) : '';
+    var fe = card.querySelector('.lib-foot'), de = card.querySelector('.lib-desc');
+    var foot = fe ? fe.textContent.trim() : '', desc = de ? de.textContent.trim() : '';
+    var m = foot.match(/(\d+)\s*天/);
+    return { name:name, foot:foot, desc:desc, days:m ? m[1] : '30', cat:card._cat || '' };
+  }
+  function ruleList(x){
+    var c = x.cat;
+    if(c === '中胚润养类') return ['操作后 24 小时内避免沾生水，3 天内使用温和清洁与基础保湿。','加强防晒与补水，暂时避开酸类、酒精及刺激性功效成分。','按建议周期回访，结合当月皮肤状态调整复配方案。'];
+    if(c === '肤质光电类') return ['术后即刻冷敷舒缓，加强保湿修复，严格防晒。','结痂或轻微脱屑期勿自行抠剥，等待自然脱落。','按建议周期回访，观察色沉、泛红与肤质变化。'];
+    if(c === '轮廓抗衰光电类') return ['治疗后可能出现轻微肿胀或酸胀感，按医嘱观察。','一周内避免高温桑拿、剧烈运动与局部按压。','按建议周期回访，结合松弛程度评估是否续做或换赛道。'];
+    if(c === '手术类') return ['护理以主刀医生医嘱为准，这里只记录沟通与回访节奏。','按医嘱复诊拆线 / 复查，异常反应及时联系医生。','按建议周期回访，记录恢复期顾虑与下次铺垫。'];
+    if(c === '附加福利' || c === 'backup') return ['作为搭配或赠礼项目，护理以常规温和养护为主。','操作后观察皮肤反应，需要时配合基础修复与防晒。'];
+    return ['按项目说明做好基础修复与防晒，避免刺激性护理。','按建议周期回访，记录皮肤反应与下次铺垫。'];
+  }
+  function openRules(card){
+    var x = libInfo(card);
+    var html = '<div class="rule-head"><b>' + x.name + '</b><span class="chip">' + x.foot + '</span></div>'
+      + '<p class="muted">' + x.desc + '</p>'
+      + '<h3>护理要点</h3><ul>' + ruleList(x).map(function(s){ return '<li>' + s + '</li>'; }).join('') + '</ul>'
+      + '<h3>回访节奏</h3><p style="font-size:12.5px;color:var(--ink2)">建议周期 ' + x.days + ' 天；到店当天记为上次操作日，系统按项目周期自动生成下次回访日，提前 5 天进入待跟进。</p>'
+      + '<div class="note">内容为常规护理参考，具体以操作医师医嘱与产品说明书为准。</div>'
+      + '<button class="btn primary" data-lib-close style="width:100%">知道了</button>';
+    openLib('查看规则 · ' + x.name, html);
+  }
+  function openForm(card){
+    var x = card ? libInfo(card) : { name:'', foot:'', desc:'', days:'30', cat:'' };
+    var cats = ['中胚润养类','肤质光电类','轮廓抗衰光电类','手术类','附加福利','通用备用项目'];
+    var opts = cats.map(function(c){ return '<option' + (c === x.cat ? ' selected' : '') + '>' + c + '</option>'; }).join('');
+    var html = '<div class="field"><label>项目名称 <span class="req">*</span></label><input type="text" value="' + x.name + '"></div>'
+      + '<div class="form-grid"><div class="field"><label>分类</label><select>' + opts + '</select></div><div class="field"><label>建议周期（天）</label><input type="number" value="' + x.days + '"></div></div>'
+      + '<div class="field"><label>项目说明</label><textarea>' + x.desc + '</textarea></div>'
+      + '<div class="row"><label class="chip rose"><input type="checkbox"' + (card && card._priority ? ' checked' : '') + '> 🌸 优先选</label><label class="chip"><input type="checkbox"> 🚩 主推</label></div>'
+      + '<div class="note">此处为静态展示，保存不会修改项目库数据。</div>'
+      + '<div class="row"><button class="btn primary" data-lib-close>保存</button><button class="btn" data-lib-close>取消</button></div>';
+    openLib(card ? '编辑项目 · ' + x.name : '新增项目', html);
+  }
+  function openDelete(card){
+    var x = libInfo(card);
+    openLib('删除项目', '<p style="font-size:13px">确定删除「' + x.name + '」吗？</p>'
+      + '<p class="muted">历史操作记录与当次护理方案会完整保留；删错了可从顶部「恢复已删除项目」找回。</p>'
+      + '<div class="note">此处为静态展示，确认不会真的删除数据。</div>'
+      + '<div class="row"><button class="btn danger" data-lib-close>确认删除（演示）</button><button class="btn" data-lib-close>取消</button></div>');
+  }
+  libPage.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if(!b) return;
+    var t = b.textContent.trim();
+    if(t === '＋ 新增项目'){ openForm(null); return; }
+    if(t.indexOf('恢复已删除项目') === 0){
+      openLib('恢复已删除项目', '<div class="list-empty"><span class="big">◇</span>当前没有已删除的项目<br><span class="muted">删除主营项目后会出现在这里，可恢复；自定义项目删除后无法恢复。</span></div><button class="btn" data-lib-close style="width:100%">关闭</button>');
+      return;
+    }
+    var card = b.closest('.card');
+    if(!card) return;
+    if(t === '查看规则') openRules(card);
+    else if(t === '编辑') openForm(card);
+    else if(t === '删除') openDelete(card);
+  });
+  document.getElementById('libModalClose').addEventListener('click', closeLib);
+  libOverlay.addEventListener('click', function(e){ if(e.target === libOverlay) closeLib(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLib(); });
+  libBody.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('[data-lib-close]')) closeLib(); });
+
+  function openAction(title, html){ openLib(title, html); }
+  function actDone(title, lines){
+    var body = lines.map(function(s){ return '<p style="font-size:13px;color:var(--ink2)">' + s + '</p>'; }).join('');
+    openAction(title, body + '<div class="row" style="margin-top:16px"><button class="btn primary" data-lib-close>知道了</button></div>');
+  }
+  function actForm(title, fields, note){
+    var body = fields.map(function(f){
+      var label = '<label>' + f.label + '</label>';
+      if(f.type === 'select') return '<div class="field">' + label + '<select>' + f.options.map(function(o){ return '<option>' + o + '</option>'; }).join('') + '</select></div>';
+      if(f.type === 'textarea') return '<div class="field">' + label + '<textarea>' + (f.value || '') + '</textarea></div>';
+      return '<div class="field">' + label + '<input type="text" value="' + (f.value || '') + '"></div>';
+    }).join('');
+    openAction(title, body + '<div class="note">' + note + '</div><div class="row"><button class="btn primary" data-lib-close>保存（演示）</button><button class="btn" data-lib-close>取消</button></div>');
+  }
+  function actConfirm(title, msg, okLabel){
+    openAction(title, '<p style="font-size:13px">' + msg + '</p><div class="note">此处为静态展示，不会真的修改数据。</div><div class="row"><button class="btn danger" data-lib-close>' + okLabel + '</button><button class="btn" data-lib-close>取消</button></div>');
+  }
+  function financePayInit(){
+    var fp = document.getElementById('page-finance');
+    var cards = Array.prototype.slice.call(fp.querySelectorAll('.card')).filter(function(c){ return /¥[\d,]+/.test(c.textContent) && /示例·/.test(c.textContent) && !/已划扣/.test(c.textContent); });
+    cards.forEach(function(c){
+      var t = c.textContent;
+      c._ftype = t.indexOf('购卡') >= 0 ? '购卡' : t.indexOf('单次消费') >= 0 ? '单次消费' : '其他收款';
+      c._fstatus = t.indexOf('待确认') >= 0 ? '待确认' : '已到账';
+      c._fmonth = t.indexOf('2026.12') >= 0 ? '本月' : '往月';
+    });
+    var empty = document.createElement('div');
+    empty.className = 'list-empty'; empty.style.display = 'none'; empty.textContent = '◇ 暂无符合条件的收款';
+    if(cards.length) cards[cards.length - 1].parentNode.insertBefore(empty, cards[cards.length - 1].nextSibling);
+    window._payCards = cards; window._payEmpty = empty;
+    var heads = Array.prototype.slice.call(fp.querySelectorAll('.section-title'));
+    function findHead(s){ for(var i=0;i<heads.length;i++) if(heads[i].textContent.indexOf(s) >= 0) return heads[i]; return null; }
+    function range(a,b){ var out=[], n=a?a.nextElementSibling:null; while(n && n!==b){ out.push(n); n=n.nextElementSibling; } return out; }
+    var hPay = findHead('收款流水'), hSingle = findHead('单次消费');
+    window._fBlocks = { pay:range(hPay,hSingle), ded:[], single:range(hSingle,null), hPay:hPay, hDed:null, hSingle:hSingle };
+  }
+  function filterFinance(label){
+    var cards = window._payCards || [];
+    var empty = window._payEmpty;
+    var n = 0;
+    cards.forEach(function(c){
+      var ok = label === '全部' || (label === '本月' && c._fmonth === '本月') || label === c._ftype || (label === '待确认' && c._fstatus === '待确认') || label === '有凭证';
+      c.style.display = ok ? '' : 'none'; if(ok) n++;
+    });
+    if(empty) empty.style.display = label === '有凭证' ? '' : 'none';
+  }
+  function financeView(label){
+    var b = window._fBlocks; if(!b) return;
+    var showPay = label === '收款';
+    b.pay.concat(b.single).forEach(function(n){ n.style.display = showPay ? '' : 'none'; });
+    b.ded.forEach(function(n){ n.style.display = showPay ? 'none' : ''; });
+    if(b.hPay) b.hPay.style.display = showPay ? '' : 'none';
+    if(b.hDed) b.hDed.style.display = showPay ? 'none' : '';
+    if(b.hSingle) b.hSingle.style.display = showPay ? '' : 'none';
+  }
+  function filterRevenue(label){
+    var rows = Array.prototype.slice.call(document.querySelectorAll('#page-revenue tbody tr')).slice(0,-1);
+    rows.forEach(function(r){
+      var t = r.textContent;
+      var ok = label === '全部' || label === '本年' || (label === '本月' && t.indexOf('12 月') >= 0) || (label === '近 3 个月' && /10 月|11 月|12 月/.test(t));
+      r.style.display = ok ? '' : 'none';
+    });
+  }
+  financePayInit();
+  function handleAction(btn){
+    var t = btn.textContent.trim();
+    var page = btn.closest ? btn.closest('.page') : null;
+    var pid = page ? page.id : '';
+    if(pid === 'page-library') return;
+    if(btn.id === 'libModalClose' || (btn.hasAttribute && btn.hasAttribute('data-lib-close'))) return;
+    if(btn.dataset.goto || btn.dataset.page || btn.dataset.sub || btn.dataset.mine) return;
+    if(btn.closest('.nav') || btn.closest('.tabs') || btn.closest('.subtabs') || btn.id === 'fab' || btn.id === 'closeModal' || btn.id === 'goHandle') return;
+    var card = btn.closest ? btn.closest('.card') : null;
+    var ct = card ? card.textContent : '';
+    var am = ct.match(/¥[\d,]+/), nm = ct.match(/示例·[\u4e00-\u9fa5]+/);
+    var amount = am ? am[0] : '¥0', cname = nm ? nm[0] : '该顾客';
+    if(t === '＋ 新建顾客档案') return actForm('新建顾客档案', [
+      {label:'姓名 *',value:''},{label:'电话',value:''},{label:'首次到店日期',value:'2026-12-01'},
+      {label:'标签 / 来源',type:'select',options:['新客','老客转介绍','复购','其他']},
+      {label:'备注',type:'textarea',value:''}
+    ],'此处为静态展示，保存不会真的创建顾客档案。');
+    if(t === '导出回访日历') return actDone('导出回访日历',['已准备 .ics 日历文件，包含 6 位顾客的建议回访日。','导入手机日历后，会在建议到店日前 5 天上午 9 点提醒。','此处为静态展示，不会真的下载文件。']);
+    if(t === '＋ 增加一个项目') return actForm('增加一个项目',[
+      {label:'项目',type:'select',options:['水光针 · 30天','光子嫩肤 M22 / IPL · 30天','黑金超光子（DPL / 精准脉冲光） · 30天','果酸焕肤 / 化学剥脱 · 30天']},
+      {label:'核销卡项',type:'select',options:['不核销（只记项目）','第 1 张 全年焕肤年卡']},
+      {label:'操作日期',value:'2026-12-01'}
+    ],'此处为静态展示，保存不会真的增加项目行。');
+    if(t === '保存并生成护理方案') return actDone('保存并生成护理方案',[
+      '<b>合并版注意事项</b>：操作后 24 小时内避免沾生水，加强保湿与防晒，出现明显不适请及时联系门店。',
+      '<b>按项目分段护理规则</b>：水光针 / 黑金超光子（DPL / 精准脉冲光） · 建议 30 天回访。',
+      '保存后会核销对应卡项、刷新下次回访日，并把项目记入当日台账；此处为静态展示，不会真的保存。'
+    ]);
+    if(t === '年卡内容汇总') return actDone('年卡内容汇总',['<b>示例·陈女士</b> · 全年焕肤年卡 · 水光 / 黑金超光子：每月可做 1 次水光针或黑金超光子，红蓝光舒敏、小气泡清洁可随时预约。','含 2 次术后修复套组，仅限本人使用，不与其他优惠同享。']);
+    if(t === '字段说明') return actDone('字段说明',['<b>剩余次数</b>＝卡项总次数 − 已核销次数；年卡 / 储值卡显示为不限次或余额。','<b>剩余时间</b>按卡项到期日与今天计算；已过期会单独标记。','<b>可做项目</b>来自卡项内容，也与项目护理库的设置对应。']);
+    if(t === '导出台账 CSV' || t === '导出收款 CSV' || t === '导出收入台账 CSV') return actDone(t,['已生成示例 CSV 文件，包含当前页面可见字段。','导出内容：日期 / 顾客 / 项目或说明 / 金额 / 方式 / 状态 / 备注。','此处为静态展示，不会真的下载文件。']);
+    if(t === '全部影像') return actDone('全部影像',['当前还没有上传凭证或术前照片。','上传后的图片会集中出现在这里，可按顾客与时间查看。']);
+    if(t === '＋ 记一笔收款') return actForm('记一笔收款',[
+      {label:'顾客',type:'select',options:['示例·陈女士','示例·何女士','示例·林小姐','示例·苏小姐','示例·王女士','示例·周小姐']},
+      {label:'金额（¥）',value:'0'},{label:'类型',type:'select',options:['购卡','单次消费','其他收款']},
+      {label:'方式',type:'select',options:['微信','支付宝','银行卡','现金','其他']},
+      {label:'说明',type:'textarea',value:''}
+    ],'此处为静态展示，保存不会真的生成收款流水。');
+    if(t === '编辑 / 加凭证') return actForm('编辑收款',[
+      {label:'顾客',value:cname},{label:'金额（¥）',value:amount.replace('¥','')},
+      {label:'方式',type:'select',options:['微信','支付宝','银行卡','现金','其他']},
+      {label:'状态',type:'select',options:['已到账','待确认']},
+      {label:'说明',type:'textarea',value:ct.slice(0,120)}
+    ],'此处为静态展示，保存不会真的修改收款记录。');
+    if(t === '删除') return actConfirm('删除收款流水','确定删除「' + cname + '」的这笔收款吗？删除后收入台账会同步变化。','确认删除（演示）');
+    if(t === '看全部划扣明细') return actDone('划扣明细',['<b>' + cname + '</b>','卡项：' + ct.slice(0,160).replace(/\s+/g,' '),'划扣明细按每次操作记录逐笔可查；此处为静态展示。']);
+    if(t === '统计口径说明') return actDone('统计口径说明',['实收＝实际到账的钱；「待确认」单独列出，不计入实收合计。','购卡款在收款当天全额计入实收，不按划扣次数分摊。','储值抵扣只减卡余额，不重复计收入。']);
+    if(t === '保存设置') return actDone('保存设置','已收到设置：默认周期 30 天，提前提醒 5 天。此处为静态展示，设置未真正改变。'.split('：').length ? ['已收到设置：默认周期 30 天，提前提醒 5 天。','此处为静态展示，设置未真正改变，提醒规则仍按原逻辑运行。'] : []);
+    if(t === '保存署名') return actDone('保存署名',['已收到署名信息（门店 / 工作室名称、称呼）。','此处为静态展示，话术落款不会真的改变。']);
+    if(t === '检查更新 / 强制刷新'){
+      var u = location.href.split('#')[0];
+      var stamp = String(Date.now());
+      if(/([?&])_v=\d+/.test(u)) u = u.replace(/([?&])_v=\d+/, '$1_v=' + stamp);
+      else u += (u.indexOf('?') >= 0 ? '&' : '?') + '_v=' + stamp;
+      location.replace(u);
+      return;
+    }
+    if(t === '导出备份文件') return actDone('导出备份文件',['备份包含顾客档案、卡项、收款流水，以及全部转款凭证与术前照片。','建议换设备或清缓存前导出一次。','此处为静态展示，不会真的下载备份文件。']);
+    if(t === '导入备份') return openAction('导入备份','<div class="upload"><span class="plus">＋</span>选择备份文件（.json）</div><div class="note">导入会覆盖当前设备数据；此处为静态展示，不会真的读取文件。</div><div class="row"><button class="btn primary" data-lib-close>导入（演示）</button><button class="btn" data-lib-close>取消</button></div>');
+    if(t === '载入示例顾客') return actConfirm('载入示例顾客','载入后当前页面会恢复为 6 位示例顾客的数据。确认继续吗？','确认载入（演示）');
+    if(t === '清空全部数据') return actConfirm('清空全部数据','清空后顾客档案、卡项与收款记录都会被移除，且不可恢复。确认继续吗？','确认清空（演示）');
+    if(t === '生成微信话术') return actDone('微信话术',['【回访邀约】' + cname + '您好，您上次做的项目快到建议回访时间了，这边帮您预留了位置，方便的话回复我～','【续卡提醒】您卡内项目快到期 / 次数不多了，最近有适合的养护方案，需要我发您看看吗？','（可在「我的 → 客户营销规则」填写署名，话术末尾会自动带上落款。）']);
+    if(t === '今天已联系') return actDone('今天已联系',['已把「' + cname + '」标记为今天联系过。','此处为静态展示，不会真的修改跟进状态。']);
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if(b) handleAction(b);
+  });
+})();
+</script>
+</body>
+</html>
