@@ -3,7 +3,7 @@
 一个用 AI 辅助开发的轻量工具，把医美门店的**顾客档案、卡项台账、回访提醒与财务对账**收在一处。纯前端实现，打开网页即用。
 
 - 在线预览：<https://medical-aesthetics-crm.app.workbuddy.host/?sharecode=X2NJQPZ3GH>
-- 介绍演示文稿（点链接直接下载 PPTX）：[下载 医美顾客档案室介绍.pptx](https://github.com/Tobin11/rose-atelier-crm/raw/main/docs/%E5%8C%BB%E7%BE%8E%E9%A1%BE%E5%AE%A2%E6%A1%A3%E6%A1%88%E5%AE%A4%E4%BB%8B%E7%BB%8D.pptx)
+- 介绍演示文稿（点链接直接下载 PPTX）：[下载 医美顾客档案室介绍.pptx](https://tobin11.github.io/rose-atelier-crm/docs/%E5%8C%BB%E7%BE%8E%E9%A1%BE%E5%AE%A2%E6%A1%A3%E6%A1%88%E5%AE%A4%E4%BB%8B%E7%BB%8D.pptx)
 - 版本：v27（2026）
 
 ---
